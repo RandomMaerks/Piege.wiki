@@ -25,25 +25,17 @@ The math operator handles all mathematical operations. It is called using the sy
 
 Curly braces are reserved for the input-output instructor and math operator.
 
-
-
 ### `[]`
 
 Square brackets are reserved for every other function that is not the IO instructor and the math operator. You cannot nest functions using these brackets inside each other.
-
-
 
 ### `;`
 
 Semicolons denote the end of a function or a series of related data. Without it, the interpreter may continue to read values of other functions or data series while not closing the previous one.
 
-
-
 ### `()`
 
 Parentheses groups mathematical entities inside a math operation. Depending on the functions using square brackets, you may or may not be able to nest functions with parentheses.
-
-
 
 ### `,`
 
@@ -55,8 +47,6 @@ Commas denote a separation between mathematical entities in a multi-value math o
 
 Call for the input-output instructor.
 
-
-
 ### `input[type; directory];`
 
 Call for input at directory of type `type`.
@@ -65,7 +55,7 @@ Call for input at directory of type `type`.
     * `preset` for input as library
 * `directory` is required, in double quotes, can be relative
 
-```
+```python
 input[preset; "constant.txt"];
 ```
 
@@ -76,8 +66,6 @@ pi = 3.1415926
 e = 2.7182818
 ```
 
-
-
 ### `output[type; (directory)];`
 
 Call for output of type `type`. Depending on this type, directory may or may not be called.
@@ -86,19 +74,15 @@ Call for output of type `type`. Depending on this type, directory may or may not
     * `directory` to output to specified file
 * `directory` is optional, in double quotes, can be relative
 
-```
+```python
 output[interpreter];
 output[directory; "output.txt"];
 ```
-
-
 ## c. Operator syntaxes
 
 ### `op{};`
 
 Call for the math operator.
-
-
 
 ### `do[operation; output];`
 
@@ -128,18 +112,16 @@ Calculate the operation inside the brackets. Usually, this is used for arithmeti
 * `output` is required. Enter a variable name to assign output to.
 
 > Input values for math operators don’t need to be strictly numerical values. They can be variables or math operators.
-```
+```python
 do[mod(pro(sum(9, 10), fact(2)), 4); a];
-// ((9 + 10) * 2!) % 4 -> a
+# ((9 + 10) * 2!) % 4 -> a
 ```
 
 > If no math operator is used and only a single value or variable name takes place, the function is treated as an assign function.
+```python
+do[4; a]; # 4 -> a
+do[m; n]; # m -> n
 ```
-do[4; a]; // 4 -> a
-do[m; n]; // m -> n
-```
-
-
 
 ### `solve[type; val1, val2, ...; var1, var, ...];`
 
@@ -161,13 +143,11 @@ Solve for unknowns inside the brackets. Usually, this is used for algebraic calc
 
 > In the case that an operation returns less output values than input variables, this function will only use one input variable per solution it can find, and ignore the rest.
 
-```
+```python
 solve[quadratic; 1, 2, 1; x1, x2];
-// x^2 + 2x + 1 = 0 -> 1 solution (-1)
-// only x1 will be assigned the value -1, x2 will be skipped
+# x^2 + 2x + 1 = 0 -> 1 solution (-1)
+# only x1 will be assigned the value -1, x2 will be skipped
 ```
-
-
 
 ### `return[variable];`
 
@@ -175,8 +155,6 @@ Return a numerical value or the value of an assigned variable to the selected ou
 
 Return format on output: `variable` = `value`
 * `variable` is required. Enter an assigned variable name to return to output.
-
-
 
 ### `print[obj1; obj2; ...];`
 
@@ -186,21 +164,15 @@ Print a string or the value of an assigned variable to the selected output.
     * variable : reference without quotes
     * strings : put in double quotes
 
-
-
 ### `deleteVar[variable];`
 
 Delete variable along with its value.
 * `variable` is required. Enter an assigned variable name to remove from memory.
 
-
-
 ### `getIndex[variable];`
 
 Get the starting character index of the next function and store it as variable.
 * `variable` is required. Enter any variable name to assign output to.
-
-
 
 ### `setCursor[type; index; condition];`
 
@@ -218,21 +190,17 @@ Set interpreter's cursor to a specific character index or line at `index` in the
         * notmore(val1, val2) 	: val1 > val2 → False	   or	val1 ≤ val2 → True
         * notequal(val1, val2) 	: val1 = val2 → False	   or	val1 ≠ val2 → True
 
-```
-setCursor[charIndex; 100; less(i, 5)]
-// set cursor at character index 100 if i < 5
-setCursor[line; 8; notequal(i, 3)]
-// set cursor at line 8 if i != 5
+```python
+setCursor[charIndex; 100; less(i, 5)] # set cursor at character index 100 if i < 5
+setCursor[line; 8; notequal(i, 3)] # set cursor at line 8 if i != 5
 ```
 
 > When using `charIndex`, to avoid index shifting, use `getIndex[]`.
-```
+```python
 getIndex[index1];
 do[sum(i, 1); i];
 setCursor[charIndex; index1; less(i, 5)]
 ```
-
-
 
 ### `moveCursor[type; amount; condition];`
 
@@ -243,15 +211,11 @@ Move interpreter's cursor back or forth a number of character indices or lines i
 * `amount` is required, is an integer. Positive value to move forwards, negative value to move backwards
 * `condition` is required. `moveCursor[]` executes when `condition` is True. Can be one of 6 comparison operators
 
-
-
 ### `ignoreIndex[index1, index2];`
 
 Ignore part of the code from `index1` to `index2`.
 * `index1` is required, is an integer, must be in range 0 to end of code
 * `index2` is required, is an integer, must be in range index1 to end of code
-
-
 
 ### `endCode[];`
 
