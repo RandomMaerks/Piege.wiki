@@ -1,8 +1,8 @@
 Every example below will have the default output to a file. The input code will be as follows:
 ```python
-1  io{
-2      output[directory; "output.txt"];
-3  };
+1   io{
+2       output[directory; "output.txt"];
+3   };
 ```
 
 
@@ -69,10 +69,10 @@ It is easily seen that `pow(3, 2)` was calculated a whole 2 steps before `mod(6,
 
 > Input code:
 ```python
-4  op{
-5      do[sub(pro(rat(-10, 2.5), fact(3)), pow(6, 2)); var1];
-6     return[var1];
-7  };
+4   op{
+5       do[sub(pro(rat(-10, 2.5), fact(3)), pow(6, 2)); var1];
+6       return[var1];
+7   };
 ```
 
 > Output to file:
@@ -107,15 +107,15 @@ Identically to Example 1, the order of operations and the steps to calculate the
 
 > Input code:
 ```python
-4  op{
-5      do[3.14159; pi];
-6      do[5; radius];
-7  
-8      do[pro(2, pi, radius); circumference];
-9      do[pro(pi, pow(radius, 2)); area];
-10     return[circumference];
-11     return[area];
-12 };
+4   op{
+5       do[3.14159; pi];
+6       do[5; radius];
+7   
+8       do[pro(2, pi, radius); circumference];
+9       do[pro(pi, pow(radius, 2)); area];
+10      return[circumference];
+11      return[area];
+12  };
 ```
 
 > Output to file:
@@ -132,18 +132,18 @@ In Example 3, the variable `pi` gets assigned a value of `3.14159`, and the vari
 
 > Input code:
 ```python
-4  op{
-5      do[5; a];
-6      do[6; b];
-7      return[a];
-8      return[b];
+4   op{
+5       do[5; a];
+6       do[6; b];
+7       return[a];
+8       return[b];
 9      
-10     do[a; c];
-11     do[b; a];
-12     do[c; b];
-13     return[a];
-14     return[b];
-15 };
+10      do[a; c];
+11      do[b; a];
+12      do[c; b];
+13      return[a];
+14      return[b];
+15  };
 ```
 
 > Output to file:
