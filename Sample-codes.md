@@ -14,10 +14,10 @@ Every example below will have the default output to a file. The input code will 
 
 > Input code:
 ```python
-5   op{
-6      do[sub(sum(9, pro(pow(3, 2), 4)), mod(6, 3)); var1];
-7      return[var1];
-8   };
+4   op{
+5      do[sub(sum(9, pro(pow(3, 2), 4)), mod(6, 3)); var1];
+6      return[var1];
+7   };
 ```
 
 > Output to file:
@@ -69,10 +69,10 @@ It is easily seen that `pow(3, 2)` was calculated a whole 2 steps before `mod(6,
 
 > Input code:
 ```python
-5  op{
-6      do[sub(pro(rat(-10, 2.5), fact(3)), pow(6, 2)); var1];
-7      return[var1];
-8  };
+4  op{
+5      do[sub(pro(rat(-10, 2.5), fact(3)), pow(6, 2)); var1];
+6     return[var1];
+7  };
 ```
 
 > Output to file:
@@ -107,15 +107,15 @@ Identically to Example 1, the order of operations and the steps to calculate the
 
 > Input code:
 ```python
-5  op{
-6      do[3.14159; pi];
-7      do[5; radius];
-8  
-9      do[pro(2, pi, radius); circumference];
-10     do[pro(pi, pow(radius, 2)); area];
-11     return[circumference];
-12     return[area];
-13 };
+4  op{
+5      do[3.14159; pi];
+6      do[5; radius];
+7  
+8      do[pro(2, pi, radius); circumference];
+9      do[pro(pi, pow(radius, 2)); area];
+10     return[circumference];
+11     return[area];
+12 };
 ```
 
 > Output to file:
@@ -132,18 +132,18 @@ In Example 3, the variable `pi` gets assigned a value of `3.14159`, and the vari
 
 > Input code:
 ```python
-5  op{
-6      do[5; a];
-7      do[6; b];
-8      return[a];
-9      return[b];
-10     
-11     do[a; c];
-12     do[b; a];
-13     do[c; b];
-14     return[a];
-15     return[b];
-16 };
+4  op{
+5      do[5; a];
+6      do[6; b];
+7      return[a];
+8      return[b];
+9      
+10     do[a; c];
+11     do[b; a];
+12     do[c; b];
+13     return[a];
+14     return[b];
+15 };
 ```
 
 > Output to file:
@@ -162,16 +162,16 @@ If necessary, include `deleteVar[c];` at the end to remove the temporary variabl
 
 > Input code:
 ```python
-5   op{
-6      do[1; i];
-7      return[i];
-8  
-9      do[sum(i, 2); i];
-10     return[i];
-11
-12     do[sum(i, 2); i];
-13     return[i];    
-14  };
+4   op{
+5      do[1; i];
+6      return[i];
+7  
+8      do[sum(i, 2); i];
+9      return[i];
+10
+11     do[sum(i, 2); i];
+12     return[i];    
+13  };
 ```
 
 > Output to file:
@@ -205,7 +205,7 @@ _**Method 1**_
 9       return[a];
 10
 11      do[sum(i, 1); i];
-12      setCursor[line; index; notmore(i, 5)];
+12      setCursor[char; index; notmore(i, 5)];
 13  };
 ```
 
