@@ -154,16 +154,16 @@ do[m; n]; # m -> n
 Solve for unknowns inside the brackets. Usually, this is used for algebraic calculations, and the output can be multiple values.
 * `type` is required. The following syntaxes can be used inside:
     * One unknown:
-        * constant	: x = constant
-        * linear 	: ax + b = 0
-        * quadratic	: ax2 + bx + c = 0
-        * cubic 	: ax3 + bx2 + cx + d = 0
-        * ratioNum 	: a/b = x/d
-        * ratioDenom	: a/b = c/x
+        * `constant`	: x = constant
+        * `linear` 	: ax + b = 0
+        * `quadratic`	: ax2 + bx + c = 0
+        * `cubic` 	: ax3 + bx2 + cx + d = 0
+        * `ratioNum` 	: a/b = x/d
+        * `ratioDenom`	: a/b = c/x
     * Two unknowns:
-        * linearSys2 	: ax + by = c, dx + ey = f
+        * `linearSys2` 	: ax + by = c, dx + ey = f
     * Three unknowns:
-        * linearSys3 	: ax + by + cz = d, ex + fy + gz = h, ix + jy + kz = l
+        * `linearSys3` 	: ax + by + cz = d, ex + fy + gz = h, ix + jy + kz = l
 * `val1, val2, ...` are required. Can be values or variables.
 * `var1, var2, ...` are required. Enter one or more variable names to assign output values to.
 
@@ -209,16 +209,16 @@ Set interpreter's cursor to a specific character index or line at `index` in the
 * `index` is required, is an integer
 * `condition` is required. `setCursor[]` executes when `condition` is True, can be:
     * Comparison operators:
-        * less(val1, val2)    	: val1 < val2 → True
-        * more(val1, val2)    	: val1 > val2 → True
-        * equal(val1, val2)   	: val1 = val2 → True
-        * notless(val1, val2) 	: val1 < val2 → False	   or	val1 ≥ val2 → True
-        * notmore(val1, val2) 	: val1 > val2 → False	   or	val1 ≤ val2 → True
-        * notequal(val1, val2) 	: val1 = val2 → False	   or	val1 ≠ val2 → True
+        * `less(val1, val2, ...)    	: val1 < val2 < ... → True
+        * `more(val1, val2, ...)`    	: val1 > val2 > ... → True
+        * `equal(val1, val2, ...)`   	: val1 = val2 = ... → True
+        * `notless(val1, val2, ...)` 	: val1 ≥ val2 ≥ ... → True
+        * `notmore(val1, val2, ...)` 	: val1 ≤ val2 ≤ ... → True
+        * `notequal(val1, val2, ...)` 	: val1 ≠ val2 ≠ ... → True
 
 ```python
 setCursor[charIndex; 100; less(i, 5)] # set cursor at character index 100 if i < 5
-setCursor[line; 8; notequal(i, 3)] # set cursor at line 8 if i != 5
+setCursor[line; 8; notequal(i, j, 3)] # set cursor at line 8 if i != j and j != 3
 ```
 
 > When using `charIndex`, to avoid index shifting, use `getIndex[]`.
