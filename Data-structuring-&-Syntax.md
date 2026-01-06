@@ -91,8 +91,6 @@ Calculate the operation inside the brackets. Usually, this is used for arithmeti
     * Data types:
         * `float` 	: number
         * `string` 	: variable (doesn't include `0123456789.-`)
-        * `matrix(row; column; val1, val2, ...)` : matrix
-        * `vector(dimension; val1, val2, ...)` 	: vector
     * Arithmetic operators:
         * `sum(val1, val2, …)` : sum
         * `dif(val1, val2)` : difference (non-negative)
