@@ -92,12 +92,12 @@ Calculate the operation inside the brackets. Usually, this is used for arithmeti
         * `float` 	: number
         * `string` 	: variable (doesn't include `0123456789.-`)
     * Arithmetic operators:
-        * `sum(val1, val2, …)` : sum
+        * `sum(val1, val2, ...)` : sum
         * `dif(val1, val2)` : difference (non-negative)
-        * `sub(val1, val2, …)` : sum of val[1] and -val[>1]
-        * `pro(val1, val2, …)` : product
+        * `sub(val1, val2, ...)` : sum of val[1] and -val[>1]
+        * `pro(val1, val2, ...)` : product
         * `rat(val1, val2)` : ratio
-        * `quo(val1, val2, …)` : product of val[1] and 1/val[>1]
+        * `quo(val1, val2, ...)` : product of val[1] and 1/val[>1]
         * `pow(val1, val2)` : power
         * `mod(val1, val2)` : modulo
         * `fact(value)` : factorial
