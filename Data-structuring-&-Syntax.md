@@ -131,10 +131,10 @@ Calculate the operation inside the brackets. Usually, this is used for arithmeti
         * `sech(value)` : hyperbolic secant
         * `csch(value)` : hyperbolic cosecant
     * Matrix operators:
-        * `detMtrx(rows, cols; val1, val2, ...)` : determinant of matrix `rows` x `cols`
+        * `detMtrx(rows, cols, val1, val2, ...)` : determinant of matrix `rows` x `cols`
     * Vector operators:
-        * `lenVect(dim; val1, val2, ...)` : vector length
-        * `dotVect(vector1, vector2)` : dot product of two vectors
+        * `lenVect(dim, val1, val2, ...)` : vector length
+        * `dotVect(dim, vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : dot product of two vectors
 * `output` is required. Enter a variable name to assign output to.
 
 > Input values for math operators don’t need to be strictly numerical values. They can be variables or math operators.
