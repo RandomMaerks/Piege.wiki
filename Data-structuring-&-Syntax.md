@@ -130,6 +130,12 @@ Calculate the operation inside the brackets. Usually, this is used for arithmeti
         * `coth(value)` : hyperbolic cotangent
         * `sech(value)` : hyperbolic secant
         * `csch(value)` : hyperbolic cosecant
+        * `arcsinh(value)` : inverse of hyperbolic sine
+        * `arccosh(value)` : inverse of hyperbolic cosine
+        * `arctanh(value)` : inverse of hyperbolic tangent
+        * `arccoth(value)` : inverse of hyperbolic cotangent
+        * `arcsech(value)` : inverse of hyperbolic secant
+        * `arccsch(value)` : inverse of hyperbolic cosecant
     * Matrix operators:
         * `detMtrx(rows, cols, val1, val2, ...)` : determinant of matrix `rows` x `cols`
     * Vector operators:
