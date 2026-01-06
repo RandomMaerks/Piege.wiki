@@ -9,9 +9,9 @@ The `op{` math operator will start at line 4.
 
 # Demonstrating functions and arguments
 
-## Assign and return
+### Example 1: Order of operations
 
-### Example 1: Calculate `9 + 3^2 * 4 – (6 % 3)`
+Calculate `9 + 3^2 * 4 – (6 % 3)`.
 
 > Input code:
 ```python
@@ -66,7 +66,9 @@ The process might look like this:
 
 It is easily seen that `pow(3, 2)` was calculated a whole 2 steps before `mod(6, 3)` was, even though the modulo operation was technically inside the parentheses. Though, the original expression using regular math syntaxes can be rewritten as `((9 + ((3^2) * 4)) – (6 % 3))`, and the logic would be the same as in Piège.
 
-### Example 2: Calculate `(-10/2.5) * 3! - 6^2`
+### Example 2: Another arithmetic calculation
+
+Calculate `(-10/2.5) * 3! - 6^2`.
 
 > Input code:
 ```python
@@ -102,7 +104,9 @@ Identically to Example 1, the order of operations and the steps to calculate the
 1   -60
 ```
 
-### Example 3: Calculate the circumference and area of a circle of radius `5`, given `pi` = `3.14159`
+### Example 3: Assign value to variable
+
+Calculate the circumference and area of a circle of radius `5`, given `pi` = `3.14159`.
 
 > Input code:
 ```python
@@ -127,7 +131,9 @@ The `do[]` function has two sections: operation and output. When the operation i
 
 In Example 3, the variable `pi` gets assigned a value of `3.14159`, and the variable `radius` gets assigned a value of `5`. These variables are then used in the following operations.
 
-### Example 4: Swap the values of variable `a` = `5` and `b` = `6`
+### Example 4: Assign variable to another
+
+Swap the values of variable `a` = `5` and `b` = `6`.
 
 > Input code:
 ```python
@@ -157,7 +163,9 @@ In addition to assigning values to a variable, you can assign the value of one v
 
 If necessary, include `deleteVar[c];` at the end to remove the temporary variable c.
 
-### Example 5: Increase an index `i` from `1` to `5` step `2` and printing out the index after each increment
+### Example 5: Self-assign new values
+
+Increase an index `i` from `1` to `5` step `2` and printing out the index after each increment.
 
 > Input code:
 ```python
@@ -182,9 +190,9 @@ i = 5.0
 
 In addition to assigning one variable to another, you can assign a variable to the value of itself. Well, that wouldn’t be of much use unless you use that variable in a math operator like in Example 5, where the variable `i` is assigned the value of the sum of the value of itself and `2`. Or, in programming syntax, `i = i + 2` or `i += 2`.
 
-## Loop under conditions
+### Example 6: Looping methods
 
-### Example 6: Return the value of `2^i` for each `i` in range from `0` to `5` (including `5`) step `1`
+Return the value of `2^i` for each `i` in range from `0` to `5` (including `5`) step `1`.
 
 In this example, we’ll try to execute this using 3 methods:
 
@@ -285,7 +293,9 @@ The condition of both functions can be anything, as long as it matches with what
 
 # General math calculations
 
-### Example 7: First 20 Fibonacci numbers
+### Example 7: Fibonacci sequence
+
+Calculate the first 20 Fibonacci numbers.
 
 > Input code:
 ```python
@@ -304,6 +314,7 @@ op{
     moveCursor[line; -6; notmore(index, numberToReturn)];
 };
 ```
+
 > Output to file:
 ```
 result = 1.0
@@ -327,9 +338,12 @@ result = 4181.0
 result = 6765.0
 result = 10946.0
 ```
+
 > Runtime: `0.06947s`
 
-### Example 8: Derivative of `f(x) = x^2` at x from range `-4` to `4` step `1`
+### Example 8: Derivative
+
+Calculate the derivative of `f(x) = x^2` at x from range `-4` to `4` step `1`.
 
 > Input code:
 ```python
@@ -347,6 +361,7 @@ op{
     moveCursor[line; -7; notmore(x0, 4)];
 };
 ```
+
 > Output to file:
 ```
 derivative = -8.0
@@ -358,10 +373,13 @@ derivative = 2.0
 derivative = 4.0
 derivative = 6.0
 derivative = 8.0
+
 ```
 > Runtime: `0.06319s`
 
-### Example 9: Definite integral of `f(x) = x^2` from `0` to `2`
+### Example 9: Definite integral
+
+Calculate the definite integral of `f(x) = x^2` from `0` to `2`.
 
 > Input code:
 ```python
@@ -382,63 +400,75 @@ op{
     return[result];
 };
 ```
+
 > Output to file:
 ```
 result = 2.667
 ```
+
 > Runtime: `41.88687s`
 
 This algorithm was painfully slow. It took a whole 41 seconds to get the final result.
 
-### Example 10: Calculate `e^0.25` using Maclaurin series to degree 10
+### Example 10: Approximate analytic functions
+
+Calculate `e^0.25` using Maclaurin series to degree 10.
+
 > Input code:
 ```python
 op{
-	do[0; n];
-	do[0.25; x];
-	do[0; result];
-	
-	do[sum(result, rat(pow(x, n), fact(n))); result];
-	
-	do[sum(n, 1); n];
-	moveCursor[line; -3; notmore(n, 10)];
-	
-	return[result];
-};
+    do[0; n];
+    do[0.25; x];
+    do[0; result];
+    
+    do[sum(result, rat(pow(x, n), fact(n))); result];
+    
+    do[sum(n, 1); n];
+    moveCursor[line; -3; notmore(n, 10)];
+    
+    return[result];
+}
 ```
+
 > Output to file:
 ```
 result = 1.2840254166877356
 ```
+
 > Runtime: `0.03014s`
 
-### Example 11: Approximate pi by counting points inside the circle
+### Example 11: Pi approximation
+
+Approximate pi by counting points inside the circle.
+
 > Input code:
 ```python
 op{
-	do[0; points];
-	do[1; radius];
-	do[0.01; step];
-	
-	do[sub(0, radius); x];
-	do[sub(0, radius); y];
-	
-	do[sum(pow(x, 2), pow(y, 2)); value1];
-	moveCursor[line; 2; more(value1, 1)];
-	do[sum(points, 1); points];
-	
-	do[sum(y, step); y];
-	moveCursor[line; -5; notmore(y, radius)];
-	
-	do[sum(x, step); x];
-	moveCursor[line; -10; notmore(x, radius)];
-	
-	do[round(rat(rat(points, pow(radius, 2)), 10000), 2); piApprox];
-	return[piApprox];
+    do[0; points];
+    do[1; radius];
+    do[0.01; step];
+    
+    do[sub(0, radius); x];
+    do[sub(0, radius); y];
+    
+    do[sum(pow(x, 2), pow(y, 2)); value1];
+    moveCursor[line; 2; more(value1, 1)];
+    do[sum(points, 1); points];
+    
+    do[sum(y, step); y];
+    moveCursor[line; -5; notmore(y, radius)];
+    
+    do[sum(x, step); x];
+    moveCursor[line; -10; notmore(x, radius)];
+    
+    do[round(rat(rat(points, pow(radius, 2)), 10000), 2); piApprox];
+    return[piApprox];
 };
+
 ```
 > Output to file:
 ```
+
 piApprox = 3.14
 ```
 > Runtime: `100.76198s`
