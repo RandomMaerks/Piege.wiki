@@ -5,10 +5,11 @@ Every example below will have the default output to a file. The input code will 
 3   };
 ```
 
+The `op{` math operator will start at line 4.
 
-# Assign and return
+# Demonstrating functions and arguments
 
-## a. Pure values to variable
+## Assign and return
 
 ### Example 1: Calculate `9 + 3^2 * 4 – (6 % 3)`
 
@@ -101,8 +102,6 @@ Identically to Example 1, the order of operations and the steps to calculate the
 1   -60
 ```
 
-## b. Assigning and referencing variables
-
 ### Example 3: Calculate the circumference and area of a circle of radius `5`, given `pi` = `3.14159`
 
 > Input code:
@@ -183,7 +182,7 @@ i = 5.0
 
 In addition to assigning one variable to another, you can assign a variable to the value of itself. Well, that wouldn’t be of much use unless you use that variable in a math operator like in Example 5, where the variable `i` is assigned the value of the sum of the value of itself and `2`. Or, in programming syntax, `i = i + 2` or `i += 2`.
 
-# Loop under conditions
+## Loop under conditions
 
 ### Example 6: Return the value of `2^i` for each `i` in range from `0` to `5` (including `5`) step `1`
 
@@ -283,3 +282,165 @@ a = 32.0
 This is functionally similar to what the function `loop[]` would have been if it was still around... The idea is to start the exit function right at the beginning of the code block, then put the “loop back if True” function at the end.
 
 The condition of both functions can be anything, as long as it matches with what you want the output to be or how you want the interpreter to read the code. In the example code above, the “loop back” function checks if `0` ≠ `1`, which is always True, so it will always move the cursor up to the exit function which checks if `i` > `5`. Since line 11 gets activated before the second function runs, `i` will eventually surpass `5`, and the exit function will be activated.
+
+# General math calculations
+
+### Example 7: First 20 Fibonacci numbers
+
+> Input code:
+```python
+op{
+    do[20; numberToReturn];
+    do[1; index];
+    do[0; a];
+    do[1; b];
+    
+    do[sum(a, b); result];
+    return[result];
+    do[b; a];
+    do[result; b];
+    
+    do[sum(index, 1); index];
+    moveCursor[line; -6; notmore(index, numberToReturn)];
+};
+```
+> Output to file:
+```
+result = 1.0
+result = 2.0
+result = 3.0
+result = 5.0
+result = 8.0
+result = 13.0
+result = 21.0
+result = 34.0
+result = 55.0
+result = 89.0
+result = 144.0
+result = 233.0
+result = 377.0
+result = 610.0
+result = 987.0
+result = 1597.0
+result = 2584.0
+result = 4181.0
+result = 6765.0
+result = 10946.0
+```
+> Runtime: `0.06947s`
+
+### Example 8: Derivative of `f(x) = x^2` at x from range `-4` to `4` step `1`
+
+> Input code:
+```python
+op{
+    do[-4; x0];
+    do[sum(x0, pow(10, -15)); x];
+    
+    do[pow(x0, 2); y0];
+    do[pow(x, 2); y];
+    
+    do[round(rat(sub(y, y0), sub(x, x0)), 4); derivative];
+    do[sum(x0, 1); x0];
+    do[sum(x0, pow(10, -15)); x];
+    return[derivative];
+    moveCursor[line; -7; notmore(x0, 4)];
+};
+```
+> Output to file:
+```
+derivative = -8.0
+derivative = -6.0
+derivative = -4.0
+derivative = -2.0
+derivative = 0.0
+derivative = 2.0
+derivative = 4.0
+derivative = 6.0
+derivative = 8.0
+```
+> Runtime: `0.06319s`
+
+### Example 9: Definite integral of `f(x) = x^2` from `0` to `2`
+
+> Input code:
+```python
+op{
+    do[0; a];
+    do[2; b];
+    do[a; x];
+    do[0.0001; step];
+    do[0; defIntg];
+
+    do[pow(x, 2); y];
+    do[sum(pro(y, step), defIntg); defIntg];
+    
+    do[sum(x, step); x];
+    moveCursor[line; -4; notmore(x, b)];
+    
+    do[round(defIntg, 3); result];
+    return[result];
+};
+```
+> Output to file:
+```
+result = 2.667
+```
+> Runtime: `41.88687s`
+
+This algorithm was painfully slow. It took a whole 41 seconds to get the final result.
+
+### Example 10: Calculate `e^0.25` using Maclaurin series to degree 10
+> Input code:
+```python
+op{
+	do[0; n];
+	do[0.25; x];
+	do[0; result];
+	
+	do[sum(result, rat(pow(x, n), fact(n))); result];
+	
+	do[sum(n, 1); n];
+	moveCursor[line; -3; notmore(n, 10)];
+	
+	return[result];
+};
+```
+> Output to file:
+```
+result = 1.2840254166877356
+```
+> Runtime: `0.03014s`
+
+### Example 11: Approximate pi by counting points inside the circle
+> Input code:
+```python
+op{
+	do[0; points];
+	do[1; radius];
+	do[0.01; step];
+	
+	do[sub(0, radius); x];
+	do[sub(0, radius); y];
+	
+	do[sum(pow(x, 2), pow(y, 2)); value1];
+	moveCursor[line; 2; more(value1, 1)];
+	do[sum(points, 1); points];
+	
+	do[sum(y, step); y];
+	moveCursor[line; -5; notmore(y, radius)];
+	
+	do[sum(x, step); x];
+	moveCursor[line; -10; notmore(x, radius)];
+	
+	do[round(rat(rat(points, pow(radius, 2)), 10000), 2); piApprox];
+	return[piApprox];
+};
+```
+> Output to file:
+```
+piApprox = 3.14
+```
+> Runtime: `100.76198s`
+
+If Example 9 was godtier slow, then this one is a literal hacker. 100 seconds to approximate pi.
