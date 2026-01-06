@@ -293,6 +293,8 @@ The condition of both functions can be anything, as long as it matches with what
 
 # General math calculations
 
+The following examples will also include run time from the Piègeur interpreter.
+
 ### Example 7: Fibonacci sequence
 
 Calculate the first 20 Fibonacci numbers.
