@@ -93,22 +93,50 @@ Calculate the operation inside the brackets. Usually, this is used for arithmeti
         * `string` 	: variable (doesn't include `0123456789.-`)
         * `matrix(row; column; val1, val2, ...)` : matrix
         * `vector(dimension; val1, val2, ...)` 	: vector
-    * Math operators:
-        * sum(val1, val2, …)	: sum
-        * dif(val1, val2)	: difference (non-negative)
-        * sub(val1, val2, …)	: sum of val[1] and -val[>1]
-        * pro(val1, val2, …)	: product
-        * rat(val1, val2)	: ratio
-        * quo(val1, val2, …)	: product of val[1] and 1/val[>1]
-        * pow(val1, val2)	: power
-        * mod(val1, val2)	: modulo
-        * fact(value)		: factorial
-        * abs(value)		: absolute value
-        * log(base, value)	: logarithm
-        * sqrt(value)		: square root
-        * root(root, value)	: any nth root
-        * det(matrix)		: determinant of a matrix
-        * dot(vector1, vector2)	: dot product of two vectors
+    * Arithmetic operators:
+        * `sum(val1, val2, …)` : sum
+        * `dif(val1, val2)` : difference (non-negative)
+        * `sub(val1, val2, …)` : sum of val[1] and -val[>1]
+        * `pro(val1, val2, …)` : product
+        * `rat(val1, val2)` : ratio
+        * `quo(val1, val2, …)` : product of val[1] and 1/val[>1]
+        * `pow(val1, val2)` : power
+        * `mod(val1, val2)` : modulo
+        * `fact(value)` : factorial
+        * `abs(value)` : absolute value
+        * `log(base, value)` : logarithm
+        * `sqrt(value)` : square root
+        * `root(root, value)` : any nth root
+    * Rounding operators:
+        * `floor(value)` : floor/ round down
+        * `ceil(value)` : ceiling/ round up
+        * `round(value, decimal)` : round to the nth decimal place (can be negative)
+        * `floorRat(val1, val2)` : floor division
+        * `ceilRat(val1, val2)` : ceiling division
+    * Trigonometric operators (radian):
+        * `sin(value)` : sine
+        * `cos(value)` : cosine
+        * `tan(value)` : tangent
+        * `cot(value)` : cotangent
+        * `sec(value)` : secant
+        * `csc(value)` : cosecant
+        * `arcsin(value)` : arcsine/ inverse of sine
+        * `arccos(value)` : arccosine/ inverse of cosine
+        * `arctan(value)` : arctangent/ inverse of tangent
+        * `arccot(value)` : arccotangent/ inverse of cotangent
+        * `arcsec(value)` : arcsecant/ inverse of secant
+        * `arccsc(value)` : arccosecant/ inverse of cosecant
+        * `sinh(value)` : hyperbolic sine
+        * `cosh(value)` : hyperbolic cosine
+        * `tanh(value)` : hyperbolic tangent
+        * `coth(value)` : hyperbolic cotangent
+        * `sech(value)` : hyperbolic secant
+        * `csch(value)` : hyperbolic cosecant
+    * Matrix operators:
+        * `detMtrx(rows, cols; val1, val2, ...)` : determinant of matrix `rows` x `cols`
+    * Vector operators:
+        * `lenVect(dim; val1, val2, ...)` : vector length
+        * `dotVect(vector1, vector2)` : dot product of two vectors
 * `output` is required. Enter a variable name to assign output to.
 
 > Input values for math operators don’t need to be strictly numerical values. They can be variables or math operators.
