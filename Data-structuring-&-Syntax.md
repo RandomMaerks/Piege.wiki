@@ -41,7 +41,7 @@ Parentheses groups mathematical entities inside a math operation. Depending on t
 
 Commas denote a separation between mathematical entities in a multi-value math operation.
 
-## b. Input—output instructor syntaxes
+## b. Input-output instructor syntaxes
 
 ### `io{};`
 
