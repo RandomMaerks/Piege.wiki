@@ -118,24 +118,24 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `cot(value)` : cotangent
         * `sec(value)` : secant
         * `csc(value)` : cosecant
-        * `arcsin(value)` : arcsine/ inverse of sine
-        * `arccos(value)` : arccosine/ inverse of cosine
-        * `arctan(value)` : arctangent/ inverse of tangent
-        * `arccot(value)` : arccotangent/ inverse of cotangent
-        * `arcsec(value)` : arcsecant/ inverse of secant
-        * `arccsc(value)` : arccosecant/ inverse of cosecant
+        * `asin(value)` : arcsine/ inverse of sine
+        * `acos(value)` : arccosine/ inverse of cosine
+        * `atan(value)` : arctangent/ inverse of tangent
+        * `acot(value)` : arccotangent/ inverse of cotangent
+        * `asec(value)` : arcsecant/ inverse of secant
+        * `acsc(value)` : arccosecant/ inverse of cosecant
         * `sinh(value)` : hyperbolic sine
         * `cosh(value)` : hyperbolic cosine
         * `tanh(value)` : hyperbolic tangent
         * `coth(value)` : hyperbolic cotangent
         * `sech(value)` : hyperbolic secant
         * `csch(value)` : hyperbolic cosecant
-        * `arcsinh(value)` : inverse of hyperbolic sine
-        * `arccosh(value)` : inverse of hyperbolic cosine
-        * `arctanh(value)` : inverse of hyperbolic tangent
-        * `arccoth(value)` : inverse of hyperbolic cotangent
-        * `arcsech(value)` : inverse of hyperbolic secant
-        * `arccsch(value)` : inverse of hyperbolic cosecant
+        * `asinh(value)` : inverse of hyperbolic sine
+        * `acosh(value)` : inverse of hyperbolic cosine
+        * `atanh(value)` : inverse of hyperbolic tangent
+        * `acoth(value)` : inverse of hyperbolic cotangent
+        * `asech(value)` : inverse of hyperbolic secant
+        * `acsch(value)` : inverse of hyperbolic cosecant
     * Matrix operators:
         * `detMtrx(rows, cols, val1, val2, ...)` : determinant of matrix `rows` x `cols`
     * Vector operators:
