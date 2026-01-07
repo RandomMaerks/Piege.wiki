@@ -124,6 +124,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `acot(value)` : arccotangent/ inverse of cotangent
         * `asec(value)` : arcsecant/ inverse of secant
         * `acsc(value)` : arccosecant/ inverse of cosecant
+    * Hyperbolic operators (radian):
         * `sinh(value)` : hyperbolic sine
         * `cosh(value)` : hyperbolic cosine
         * `tanh(value)` : hyperbolic tangent
