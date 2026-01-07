@@ -41,7 +41,7 @@ Parentheses groups mathematical entities inside a math operation. Depending on t
 
 Commas denote a separation between mathematical entities in a multi-value math operation.
 
-## b. Instructor syntaxes
+## b. Input—output instructor syntaxes
 
 ### `io{};`
 
@@ -78,7 +78,7 @@ Call for output of type `type`. Depending on this type, directory may or may not
 output[interpreter];
 output[directory; "output.txt"];
 ```
-## c. Operator syntaxes
+## c. Math operator syntaxes
 
 ### `op{};`
 
@@ -86,7 +86,7 @@ Call for the math operator.
 
 ### `do[operation; output];`
 
-Calculate the operation inside the brackets. Usually, this is used for arithmetic calculations, and the output is a single value. 
+Calculate the operation inside the brackets. This is used for basic calculation and assignment, and the output is a single value assigned to a new or preexisting variable.
 * `operation` is required. The following syntaxes can be used inside:
     * Data types:
         * `float` 	: number
@@ -157,7 +157,7 @@ do[m; n]; # m -> n
 
 ### `solve[type; val1, val2, ...; var1, var, ...];`
 
-Solve for unknowns inside the brackets. Usually, this is used for algebraic calculations, and the output can be multiple values.
+Solve for unknowns inside the brackets. The output can be multiple values assigned to multiple variables.
 * `type` is required. The following syntaxes can be used inside:
     * One unknown:
         * `constant`	: x = constant
