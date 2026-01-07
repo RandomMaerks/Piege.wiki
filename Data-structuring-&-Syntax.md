@@ -93,24 +93,25 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `string` 	: variable (doesn't include `0123456789.-`)
     * Arithmetic operators:
         * `sum(val1, val2, ...)` : sum
-        * `dif(val1, val2)` : difference (non-negative)
+        * `dif(val1, val2)     ` : difference (non-negative)
         * `sub(val1, val2, ...)` : sum of val[1] and -val[>1]
         * `pro(val1, val2, ...)` : product
-        * `rat(val1, val2)` : ratio
+        * `rat(val1, val2)     ` : ratio
         * `quo(val1, val2, ...)` : product of val[1] and 1/val[>1]
-        * `pow(val1, val2)` : power
-        * `mod(val1, val2)` : modulo
-        * `fact(value)` : factorial
-        * `abs(value)` : absolute value
-        * `log(base, value)` : logarithm
-        * `sqrt(value)` : square root
-        * `root(root, value)` : any nth root
+        * `pow(val1, val2)     ` : power
+        * `exp(val1)           ` : exponential
+        * `mod(val1, val2)     ` : modulo
+        * `fact(value)         ` : factorial
+        * `abs(value)          ` : absolute value
+        * `log(base, value)    ` : logarithm
+        * `sqrt(value)         ` : square root
+        * `root(root, value)   ` : any nth root
     * Rounding operators:
         * `floor(value)` : floor/ round down
-        * `ceil(value)` : ceiling/ round up
+        * `ceil(value) ` : ceiling/ round up
         * `round(value, decimal)` : round to the nth decimal place (can be negative)
-        * `floorRat(val1, val2)` : floor division
-        * `ceilRat(val1, val2)` : ceiling division
+        * `floorRat(val1, val2) ` : floor division
+        * `ceilRat(val1, val2)  ` : ceiling division
     * Trigonometric operators (radian):
         * `sin(value)` : sine
         * `cos(value)` : cosine
