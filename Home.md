@@ -9,7 +9,7 @@ To run Piège code, you can use the official Python interpreter, **Piègeur**, f
 ## Changelog
 
 ### v1.1 (06 January, 2026)
-- Added 24 trigonometric operators for the `do[]` function
+- Added 24 trigonometric & hyperbolic operators for the `do[]` function
 - Added `lenVect()` operator for the `do[]` function
 - Removed 2 data types for the `do[]` function: `matrix`, `vector`
 
