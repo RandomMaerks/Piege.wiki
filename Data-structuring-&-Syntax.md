@@ -104,6 +104,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `fact(value)         ` : factorial
         * `abs(value)          ` : absolute value
         * `log(base, value)    ` : logarithm
+        * `ln(value)           ` : natural logarithm
         * `sqrt(value)         ` : square root
         * `root(root, value)   ` : any nth root
     * Rounding operators:
