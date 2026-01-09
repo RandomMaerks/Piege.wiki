@@ -13,7 +13,7 @@ The program should end when the main character index reaches the end of the code
 
 There are two fundamental structures of any Piège code: an input-output instructor, and a math operator.
 
-The input-output instructor tells the interpreter from which source to import data and to which destination to export. Usually, an input source is not necessary if the input values are hardcoded into the program. Output can go to the interpreter itself or an external file. This instructor must be called first using the syntax `io{ ... };`.
+The input-output instructor tells the interpreter from which source to import data and to which destination to export. Usually, **_an input source is not necessary_** if the input values are hardcoded into the program. _**An output source**_, however, _**is required**_ and can go to the interpreter itself or an external file. This instructor must be called first using the syntax `io{ ... };`.
 
 The math operator handles all mathematical operations. It is called using the syntax `op{ ... };` and can be called multiple times.
 
@@ -49,7 +49,7 @@ Call for the input-output instructor.
 
 ### `input[directory];`
 
-Call for input at `directory`.
+Call for input at `directory`. Not required if input values are hardcoded.
 * `directory` is required, in double quotes, can be relative
 
 ```python
