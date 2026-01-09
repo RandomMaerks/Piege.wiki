@@ -53,7 +53,7 @@ Call for input at `directory`. Not required if input values are hardcoded.
 * `directory` is required, in double quotes, can be relative
 
 ```python
-input[preset; "constant.txt"];
+input["constant.txt"];
 ```
 
 > Input files have to follow a specific syntax for each line: `variable` = `value`
