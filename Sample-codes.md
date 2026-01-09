@@ -308,6 +308,79 @@ result = 10946.0
 > Runtime: `0.04797s`  
 Ratio: `0.04797 : 1` or `1 : 20.84636`
 
+### Prime numbers
+
+Output prime numbers between 1 and 100.
+
+> Input code:
+```python
+op{
+    do[2; n];
+    return[n];
+    
+    do[3; n];
+    do[100; maxToCheck];
+    
+    do[2; i];
+    do[mod(n, i); remainder];
+    moveCursor[line; 6; equal(remainder, 0)];
+    
+    do[sum(i, 1); i];
+    moveCursor[line; -4; less(i, n)];
+    
+    return[n];
+    do[sum(n, 1); n];
+    moveCursor[line; -9; notmore(n, maxToCheck)];
+};
+```
+
+> Output to file:
+```
+n = 2.0
+n = 3.0
+n = 5.0
+n = 7.0
+n = 11.0
+n = 13.0
+n = 17.0
+n = 19.0
+n = 23.0
+n = 29.0
+n = 31.0
+n = 37.0
+n = 41.0
+n = 43.0
+n = 47.0
+n = 53.0
+n = 59.0
+n = 61.0
+n = 67.0
+n = 71.0
+n = 73.0
+n = 79.0
+n = 83.0
+n = 89.0
+n = 97.0
+```
+
+> Runtime: `0.61198s`  
+Ratio: `0.61198 : 1` or `1 : 1.63404`
+
+This one might be hard to follow, so let me explain.
+
+`do[2; n]; return[n];` simply outputs 2, which we can consider to be a prime number.
+
+After that, the cycle starts from the number `n = 3` and should end at `maxToCheck = 100`. For each `n`, an index `i` is set at value `2`, and then we calculate `n % i` and assign to `remainder`.
+
+If `remainder == 0`, then the first `moveCursor[]` moves the cursor 6 lines forward to `do[sum(n, 1); n];` to increase `n` by `1`. If, however, the condition is incorrect, then that `moveCursor[]` will not be activated, and we move on to `do[sum(i, 1); i];` to increase index `i` by 1.
+
+The second `moveCursor[]` function checks if `i < n`. If True, then it moves the cursor back 4 lines to executing the modulo operation. Otherwise, it continues to `return[n]`, which will give the supposed prime number.
+
+Afterwards, `n` increases by 1, and the third `moveCursor[]` checks if `n ≤ maxToCheck`. If True, it moves to the line that sets `i` back to `2`, and the cycle continues. If not, the cursor will move to the end of the math operator.
+
+Basically, if any number `n` is divisible by any number `i` from 2 to itself - 1, it is not a prime number, and we skip to the next `n` to process. Otherwise, we consider that `n` to be a prime. When we haven't reached the `maxToCheck` value, we reset `i` back to `1`, and we do all that checking once again. When we eventually reach the max value, we do nothing and let the program run to the end.
+
+
 ### Derivative
 
 Calculate the derivative of `f(x) = x^2` at x from range `-4` to `4` step `1`.
