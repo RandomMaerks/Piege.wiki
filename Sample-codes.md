@@ -9,7 +9,7 @@ The `op{` math operator will start at line 4.
 
 # Demonstrating functions and arguments
 
-### Example 1: Order of operations
+### Order of operations
 
 Calculate `9 + 3^2 * 4 – (6 % 3)`.
 
@@ -66,45 +66,7 @@ The process might look like this:
 
 It is easily seen that `pow(3, 2)` was calculated a whole 2 steps before `mod(6, 3)` was, even though the modulo operation was technically inside the parentheses. Though, the original expression using regular math syntaxes can be rewritten as `((9 + ((3^2) * 4)) – (6 % 3))`, and the logic would be the same as in Piège.
 
-### Example 2: Another arithmetic calculation
-
-Calculate `(-10/2.5) * 3! - 6^2`.
-
-> Input code:
-```python
-4   op{
-5       do[sub(pro(rat(-10, 2.5), fact(3)), pow(6, 2)); var1];
-6       return[var1];
-7   };
-```
-
-> Output to file:
-```
-var1 = -60.0
-```
-
-Identically to Example 1, the order of operations and the steps to calculate the expression are:
-```python
-    # Step 0
-1   sub( |   |   |    |     |   |     |  |  | )
-2       pro( |   |    |     |   | ), pow(|  |)
-3           rat( |    | ), fact(|)),     6, 2
-4               -10, 2.5        3
-
-    # Step 1
-1   sub( |   |  |    |  |  | )
-2       pro( |  |), pow(|  |)
-3           -4, 6       6, 2
-
-    # Step 2
-1   sub( |   | )
-2       -24, 36
-
-    # Step 3
-1   -60
-```
-
-### Example 3: Assign value to variable
+### Assign value to variable
 
 Calculate the circumference and area of a circle of radius `5`, given `pi` = `3.14159`.
 
@@ -129,9 +91,9 @@ area = 78.53975
 
 The `do[]` function has two sections: operation and output. When the operation is a single float value, the function basically acts as an assignment statement, with the output variable being assigned the value in the operation section.
 
-In Example 3, the variable `pi` gets assigned a value of `3.14159`, and the variable `radius` gets assigned a value of `5`. These variables are then used in the following operations.
+In this example, the variable `pi` gets assigned a value of `3.14159`, and the variable `radius` gets assigned a value of `5`. These variables are then used in the following operations.
 
-### Example 4: Assign variable to another
+### Assign variable to another
 
 Swap the values of variable `a` = `5` and `b` = `6`.
 
@@ -163,7 +125,7 @@ In addition to assigning values to a variable, you can assign the value of one v
 
 If necessary, include `deleteVar[c];` at the end to remove the temporary variable c.
 
-### Example 5: Self-assign new values
+### Self-assign new values
 
 Increase an index `i` from `1` to `5` step `2` and printing out the index after each increment.
 
@@ -190,7 +152,7 @@ i = 5.0
 
 In addition to assigning one variable to another, you can assign a variable to the value of itself. Well, that wouldn’t be of much use unless you use that variable in a math operator like in Example 5, where the variable `i` is assigned the value of the sum of the value of itself and `2`. Or, in programming syntax, `i = i + 2` or `i += 2`.
 
-### Example 6: Looping methods
+### Looping methods
 
 Return the value of `2^i` for each `i` in range from `0` to `5` (including `5`) step `1`.
 
@@ -293,9 +255,11 @@ The condition of both functions can be anything, as long as it matches with what
 
 # General math calculations
 
-The following examples will also include run time from the Piègeur interpreter.
+The following examples will also include:
+- Runtime from the Piègeur interpreter
+- Ratio of that runtime to 1 second, or ratio of 1 to # of times the same program can be executed back-to-back in 1 second
 
-### Example 7: Fibonacci sequence
+### Fibonacci sequence
 
 Calculate the first 20 Fibonacci numbers.
 
@@ -341,9 +305,10 @@ result = 6765.0
 result = 10946.0
 ```
 
-> Runtime: `0.06947s`
+> Runtime: `0.04797s`  
+Ratio: `0.04797 : 1` or `1 : 20.84636`
 
-### Example 8: Derivative
+### Derivative
 
 Calculate the derivative of `f(x) = x^2` at x from range `-4` to `4` step `1`.
 
@@ -377,9 +342,11 @@ derivative = 6.0
 derivative = 8.0
 
 ```
-> Runtime: `0.06319s`
+> Runtime: `0.03767s`
 
-### Example 9: Definite integral
+> Ratio: `0.03767 : 1` or `1 : 26.54632`
+
+### Definite integral
 
 Calculate the definite integral of `f(x) = x^2` from `0` to `2`.
 
@@ -408,11 +375,12 @@ op{
 result = 2.667
 ```
 
-> Runtime: `41.88687s`
+> Runtime: `26.55176s`  
+Ratio: `26.55176 : 1` or `1 : 0.03766`
 
-This algorithm was painfully slow. It took a whole 41 seconds to get the final result.
+You might think 27 seconds is a lot, but older versions of Piègeur were less efficient, making the runtime 41 seconds.
 
-### Example 10: Approximate analytic functions
+### Approximate analytic functions
 
 Calculate `e^0.25` using Maclaurin series to degree 10.
 
@@ -429,7 +397,7 @@ op{
     moveCursor[line; -3; notmore(n, 10)];
     
     return[result];
-}
+};
 ```
 
 > Output to file:
@@ -437,9 +405,10 @@ op{
 result = 1.2840254166877356
 ```
 
-> Runtime: `0.03014s`
+> Runtime: `0.01534s`  
+Ratio: `0.01534 : 1` or `1 : 65.18905`
 
-### Example 11: Pi approximation
+### Pi approximation
 
 Approximate pi by counting points inside the circle.
 
@@ -463,16 +432,17 @@ op{
     do[sum(x, step); x];
     moveCursor[line; -10; notmore(x, radius)];
     
-    do[round(rat(rat(points, pow(radius, 2)), 10000), 2); piApprox];
+    do[rat(rat(points, pow(radius, 2)), 10000); piApprox];
     return[piApprox];
 };
-
 ```
 
 > Output to file:
 ```
-piApprox = 3.14
+piApprox = 3.1403
 ```
-> Runtime: `100.76198s`
 
-If Example 9 was godtier slow, then this one is a literal hacker. 100 seconds to approximate pi.
+> Runtime: `52.04851s`  
+Ratio: `52.04851s : 1` or `1 : 0.01921`
+
+Yeah. 52 seconds. For 2 correct decimal places.
