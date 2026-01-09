@@ -100,6 +100,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `mod(val1, val2)     ` : modulo
         * `fact(value)         ` : factorial
         * `abs(value)          ` : absolute value
+        * `sign(value)         ` : sign of value (+/–/0)
         * `log(base, value)    ` : logarithm
         * `ln(value)           ` : natural logarithm
         * `sqrt(value)         ` : square root
