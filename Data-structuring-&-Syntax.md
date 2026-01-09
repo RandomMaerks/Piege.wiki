@@ -47,12 +47,9 @@ Commas denote a separation between mathematical entities in a multi-value math o
 
 Call for the input-output instructor.
 
-### `input[type; directory];`
+### `input[directory];`
 
-Call for input at directory of type `type`.
-* `type` is required, can be:
-    * `toCalc` for input needed for calculations
-    * `preset` for input as library
+Call for input at `directory`.
 * `directory` is required, in double quotes, can be relative
 
 ```python
@@ -144,7 +141,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
     * Vector operators:
         * `lenVect(dim, val1, val2, ...)` : vector length
         * `dotVect(dim, vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : dot product of two vectors
-    * Randomiser operators:
+    * Randomiser operators (based on fractions of a second since the epoch):
         * `rand(val1, val2)  ` : return a real number between two values
         * `randInt(val1, val2)`: return an integer between two values
 * `output` is required. Enter a variable name to assign output to.
