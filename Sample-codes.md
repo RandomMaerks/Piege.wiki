@@ -413,11 +413,10 @@ derivative = 2.0
 derivative = 4.0
 derivative = 6.0
 derivative = 8.0
-
 ```
-> Runtime: `0.03767s`
 
-> Ratio: `0.03767 : 1` or `1 : 26.54632`
+> Runtime: `0.03767s`  
+Ratio: `0.03767 : 1` or `1 : 26.54632`
 
 ### Definite integral
 
