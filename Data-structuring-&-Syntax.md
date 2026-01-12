@@ -109,7 +109,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
     * Statistical operators:
         * `squareSum(val1, val2, ...)` : sum of values squared
         * `cubeSum(val1, val2, ...)  ` : sum of values cubed
-        * `amean(val1, val2, ...)    ` : arithmetic mean
+        * `aMean(val1, val2, ...)    ` : arithmetic mean
         * `gMean(val1, val2, ...)    ` : geometric mean
         * `agMean(val1, val2, ...)   ` : arithmetic-geometric mean
         * `max(val1, val2, ...)      ` : maximum value
