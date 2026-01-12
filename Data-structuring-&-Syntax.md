@@ -105,6 +105,24 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `ln(value)           ` : natural logarithm
         * `sqrt(value)         ` : square root
         * `root(root, value)   ` : any nth root
+        * `neg(value)          ` : negation
+    * Statistic operators:
+        * `squareSum(val1, val2, ...)` : sum of values squared
+        * `cubeSum(val1, val2, ...)  ` : sum of values cubed
+        * `amean(val1, val2, ...)    ` : arithmetic mean
+        * `gMean(val1, val2, ...)    ` : geometric mean
+        * `agMean(val1, val2, ...)   ` : arithmetic-geometric mean
+        * `max(val1, val2, ...)      ` : maximum value
+        * `min(val1, val2, ...)      ` : minimum value
+        * `quart1(val1, val2, ...)   ` : first quartile
+        * `quart3(val1, val2, ...)   ` : third quartile
+        * `iqr(val1, val2, ...)      ` : interquartile range
+        * `median(val1, val2, ...)   ` : median
+        * `mode(val1, val2, ...)     ` : mode
+        * `popVar(val1, val2, ...)   ` : population variance
+        * `popStdVar(val1, val2, ...)` : population standard deviation
+        * `samVar(val1, val2, ...)   ` : sample variance
+        * `samStdVar(val1, val2, ...)` : sample standard deviation
     * Rounding operators:
         * `floor(value)` : floor/ round down
         * `ceil(value) ` : ceiling/ round up
@@ -142,6 +160,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
     * Vector operators:
         * `lenVect(dim, val1, val2, ...)` : vector length
         * `dotVect(dim, vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : dot product of two vectors
+        * `angle(dim, vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : angle of two vectors
     * Randomiser operators (based on fractions of a second since the epoch):
         * `rand(val1, val2)  ` : return a real number between two values
         * `randInt(val1, val2)`: return an integer between two values
