@@ -106,7 +106,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `sqrt(value)         ` : square root
         * `root(root, value)   ` : any nth root
         * `neg(value)          ` : negation
-    * Statistic operators:
+    * Statistical operators:
         * `squareSum(val1, val2, ...)` : sum of values squared
         * `cubeSum(val1, val2, ...)  ` : sum of values cubed
         * `amean(val1, val2, ...)    ` : arithmetic mean
