@@ -157,10 +157,11 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `acsch(value)` : inverse of hyperbolic cosecant
     * Matrix operators:
         * `detMtrx(rows, cols, val1, val2, ...)` : determinant of matrix `rows` x `cols`
-    * Vector operators:
-        * `lenVect(dim, val1, val2, ...)` : vector length
-        * `dotVect(dim, vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : dot product of two vectors
-        * `angle(dim, vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : angle of two vectors
+    * Vector operators (dimension = # of input values):
+        * `lenVect(val1, val2, ...)` : vector length
+        * `dist(point1.val1, point1.val2, ..., point2.val1, point2.val2, ...)` : distance between two points
+        * `dotVect(vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : dot product of two vectors
+        * `angle(vect1.val1, vect1.val2, ..., vect2.val1, vect2.val2, ...)` : angle of two vectors
     * Randomiser operators (based on fractions of a second since the epoch):
         * `rand(val1, val2)  ` : return a real number between two values
         * `randInt(val1, val2)`: return an integer between two values
