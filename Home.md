@@ -8,6 +8,11 @@ To run Piège code, you can use the official Python interpreter, **Piègeur**, f
 
 ## Changelog
 
+### v1.3 (12 January, 2026)
+- Added `neg()` for the `do[]` function
+- Added 16 statistical operators for the `do[]` function
+- Added `angle()` for the `do[]` function
+
 ### v1.2 (09 January, 2026)
 - Added 2 randomiser operators `rand()` and `randInt()` for the `do[]` function
 - Added sign operator `sign()` for the `do[]` function
