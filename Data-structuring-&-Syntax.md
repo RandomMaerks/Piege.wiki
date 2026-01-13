@@ -107,22 +107,25 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `root(root, value)   ` : any nth root
         * `neg(value)          ` : negation
     * Statistical operators:
-        * `squareSum(val1, val2, ...)` : sum of values squared
-        * `cubeSum(val1, val2, ...)  ` : sum of values cubed
-        * `aMean(val1, val2, ...)    ` : arithmetic mean
-        * `gMean(val1, val2, ...)    ` : geometric mean
-        * `agMean(val1, val2, ...)   ` : arithmetic-geometric mean
-        * `max(val1, val2, ...)      ` : maximum value
-        * `min(val1, val2, ...)      ` : minimum value
-        * `quart1(val1, val2, ...)   ` : first quartile
-        * `quart3(val1, val2, ...)   ` : third quartile
-        * `iqr(val1, val2, ...)      ` : interquartile range
-        * `median(val1, val2, ...)   ` : median
-        * `mode(val1, val2, ...)     ` : mode
-        * `popVar(val1, val2, ...)   ` : population variance
-        * `popStdDev(val1, val2, ...)` : population standard deviation
-        * `samVar(val1, val2, ...)   ` : sample variance
-        * `samStdDev(val1, val2, ...)` : sample standard deviation (unbiased)
+        * `squareSum(val1, val2, ...) ` : sum of values squared
+        * `cubeSum(val1, val2, ...)   ` : sum of values cubed
+        * `max(val1, val2, ...)       ` : maximum value
+        * `min(val1, val2, ...)       ` : minimum value
+        * `aMean(val1, val2, ...)     ` : arithmetic mean
+        * `gMean(val1, val2, ...)     ` : geometric mean
+        * `agMean(val1, val2, ...)    ` : arithmetic-geometric mean
+        * `median(val1, val2, ...)    ` : median
+        * `mode(val1, val2, ...)      ` : mode
+        * `quart1(val1, val2, ...)    ` : first quartile
+        * `quart3(val1, val2, ...)    ` : third quartile
+        * `iqr(val1, val2, ...)       ` : interquartile range
+        * `meanAbsDev(val1, val2, ...)` : arithmetic mean absolute deviation
+        * `medianAbsDev(val1, val2, ...)` : median absolute deviation
+        * `modeAbsDev(val1, val2, ...)` : mode absolute deviation
+        * `popVar(val1, val2, ...)    ` : population variance
+        * `popStdDev(val1, val2, ...) ` : population standard deviation
+        * `samVar(val1, val2, ...)    ` : sample variance
+        * `samStdDev(val1, val2, ...) ` : sample standard deviation (unbiased)
     * Rounding operators:
         * `floor(value)` : floor/ round down
         * `ceil(value) ` : ceiling/ round up
