@@ -122,7 +122,7 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `popVar(val1, val2, ...)   ` : population variance
         * `popStdDev(val1, val2, ...)` : population standard deviation
         * `samVar(val1, val2, ...)   ` : sample variance
-        * `samStdDev(val1, val2, ...)` : sample standard deviation
+        * `samStdDev(val1, val2, ...)` : sample standard deviation (unbiased)
     * Rounding operators:
         * `floor(value)` : floor/ round down
         * `ceil(value) ` : ceiling/ round up
