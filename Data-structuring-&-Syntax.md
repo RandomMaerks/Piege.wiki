@@ -120,9 +120,9 @@ Calculate the operation inside the brackets. This is used for basic calculation 
         * `median(val1, val2, ...)   ` : median
         * `mode(val1, val2, ...)     ` : mode
         * `popVar(val1, val2, ...)   ` : population variance
-        * `popStdVar(val1, val2, ...)` : population standard deviation
+        * `popStdDev(val1, val2, ...)` : population standard deviation
         * `samVar(val1, val2, ...)   ` : sample variance
-        * `samStdVar(val1, val2, ...)` : sample standard deviation
+        * `samStdDev(val1, val2, ...)` : sample standard deviation
     * Rounding operators:
         * `floor(value)` : floor/ round down
         * `ceil(value) ` : ceiling/ round up
