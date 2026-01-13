@@ -8,6 +8,9 @@ To run Piège code, you can use the official Python interpreter, **Piègeur**, f
 
 ## Changelog
 
+### v1.4 (13 January, 2026)
+- Added `meanAbsDev()`, `medianAbsDev()`, `modeAbsDev()` operators for the `do[]` function
+
 ### v1.3 (12 January, 2026)
 - Added `neg()` for the `do[]` function
 - Added 16 statistical operators for the `do[]` function
