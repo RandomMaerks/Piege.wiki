@@ -521,19 +521,28 @@ Yeah. 52 seconds. For 2 correct decimal places.
 
 # Visualising with `visual[]`
 
+The following examples are done using the Piègeur interpreter which has its own data formatting. Other interpreters might have different visual interpretation and formatting.
+
 ### Magnitude / quantity
 
 > Input code:
 ```python
 op{
+    do[12; a];
     visual[quantity; |; 15];
+    visual[quantity; ╭╮; a];
 };
 ```
 
 > Output to file:
 ```
 15 |||||||||||||||
+12 ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮
 ```
+
+In Piègeur, the value will go first, and the string of characters that represents the magnitude or quantity of that value will go after.
+
+Notice how in the second `visual[]`, there can be two characters.
 
 ### Matrix (brackets)
 
@@ -541,6 +550,7 @@ op{
 ```python
 op{
     visual[matrix; brackets, 2; 1, 4, 2, 6, 4, 7];
+    visual[matrix; brackets, 2; 1, 4, 2, 6, 4];
 };
 ```
 
@@ -548,7 +558,13 @@ op{
 ```
 ⎡ 1  4  2 ⎤
 ⎣ 6  4  7 ⎦
+⎡ 1  4 ⎤
+⎣ 2  6 ⎦
 ```
+
+The first `visual[]` correctly displays a 2×3 matrix with 6 entries.
+
+The second only has 5 input entries. Consequently, only 4 entries are accepted to make a 2×2 matrix.
 
 ### Matrix (parentheses)
 
@@ -565,6 +581,8 @@ op{
 ⎢ 0.4  7    4    6   ⎥
 ⎝ -5   8    -26  1.7 ⎠
 ```
+
+The matrix is scaled based on the length of the value with the longest string representation.
 
 ### Bar graph & quantity graph
 
@@ -593,6 +611,10 @@ op{
 2025▕▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌ 102
     ▕
 ```
+
+In graph type `bar`, all values are scaled based on the biggest value. In Piègeur, the largest value will always have 40 block characters, and the other values are scaled in relation to it.
+
+In graph type `quantity`, all values show the full quantity representation, even if it's a million.
 
 ### Table
 
@@ -625,3 +647,7 @@ op{
 │ 4   │ 16  │ 64  │
 ┕━━━━━┷━━━━━┷━━━━━┙
 ```
+
+Object parameters should always go in the same order: `name / label` -> `variable / value`, then the next `name / label` -> `variable / value`, and so on. This way, if you change the orientation from `row` to `column`, the table will adjust accordingly.
+
+Additionally, if the number of rows / columns chosen is different from the intended number of names / labels, the table might create an extra row / column to fit the extra values, and the formatting might break.
