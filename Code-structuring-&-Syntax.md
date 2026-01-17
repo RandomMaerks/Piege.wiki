@@ -223,6 +223,34 @@ Print a string or the value of an assigned variable to the selected output.
     * variable : reference without quotes
     * strings : put in double quotes
 
+### `visual[type; option1, option2, ...; obj1, obj2, ...];`
+
+Display quantities and values in various types of visualisation.
+
+* `type` is required. The following parameters can be used inside:
+    * `quantity` / `magnitude` : display 1 quantity using custom characters
+    * `matrix` : display matrices using brackets / parentheses
+    * `graph` : display various quantities in a graph
+    * `table` : display various quantities in a table
+* `option1, option2, ...` are required. Number of options and parameters depend on `type`. Order is important.
+    * `quantity` / `magnitude`
+        * Option 1: Character to display. Type: string
+    * `matrix`
+        * Option 1: Notation type. Parameters: `brackets`, `parentheses`
+        * Option 2: Row number. Type: integer
+    * `graph`
+        * Option 1: Graph type. Parameters: `bar` (scaled), `quantity` (literal)
+    * `table`
+        * Option 1: Main orientation. Parameters: `row`, `column`
+        * Option 2: Row / column number. Type: integer
+* `obj1, obj2, ...` are required. The following types can be used inside:
+    * string : put in double quotes
+    * variable : use without quotes
+    * values : integer, float
+> Number of objects must be appropriate. For example, a 3-by-2 matrix should have 6 entries. If only 5 were found, a 2-by-2 matrix will be displayed, and the last entry is discarded.
+
+Examples using this function are available in the sample code section. Formatting is based on the Piègeur IDE; other interpreters might use different formatting.
+
 ### `deleteVar[variable];`
 
 Delete variable along with its value.
