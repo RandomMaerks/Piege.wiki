@@ -8,6 +8,9 @@ To run Piège code, you can use the official Python interpreter, **Piègeur**, f
 
 ## Changelog
 
+### v1.5 (18 January, 2026)
+- Added function `visual[]` for data visualisation
+
 ### v1.4 (13 January, 2026)
 - Added `meanAbsDev()`, `medianAbsDev()`, `modeAbsDev()` operators for the `do[]` function
 
