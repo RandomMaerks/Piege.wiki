@@ -1,2 +1,3 @@
-The wiki references **version 1.5** of the Piège programming language.  
-Latest version of Piège: _v1.5 (18 January, 2026)_
+The wiki references **version 2.0** _(22 February, 2026)_ of the Piège programming language.
+
+Any version prior to 2.0 is completely incompatible with the latest version.
