@@ -185,7 +185,7 @@ Print a string or the value of an assigned variable to the selected output.
     * variable : reference without quotes
     * strings : put in double quotes
 
-### `VISUAL type = obj1, obj2, ...; option1, option2, ...`
+### `VISUAL type = option1, option2, ...; obj1, obj2, ...`
 
 Display quantities and values in various types of visualisation.
 
