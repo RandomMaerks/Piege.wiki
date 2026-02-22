@@ -319,7 +319,6 @@ MOVECUR line = -4; less(i, n)
 RETURN n
 DO sum(n, 1); n
 MOVECUR line = -9; notmore(n, maxToCheck)
-};
 ```
 
 > Output:
@@ -495,7 +494,6 @@ MOVECUR line = -10; notmore(x, radius)
 
 RETURN rat(rat(points, pow(radius, 2)), 10000); piApprox
 RETURN piApprox
-};
 ```
 
 > Output:
@@ -541,7 +539,6 @@ OUTPUT interpreter
 
 VISUAL matrix = brackets, 2; 1, 4, 2, 6, 4, 7
 VISUAL matrix = brackets, 2; 1, 4, 2, 6, 4
-};
 ```
 
 > Output:
@@ -614,7 +611,6 @@ OUTPUT interpreter
 
 VISUAL table = row, 3; "x", 1, 2, 3, 4, "x^2", 1, 4, 9, 16, "x^3", 1, 8, 27, 64
 VISUAL table = column, 3; "x", 1, 2, 3, 4, "x^2", 1, 4, 9, 16, "x^3", 1, 8, 27, 64
-};
 ```
 
 > Output:
