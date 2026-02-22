@@ -9,51 +9,43 @@ Certain functions allow setting the main character index to a specific location 
 The program should end when the main character index reaches the end of the code, or when an end function is called.
 
 
-# Basic structures
+# Basic structures & Syntax rules
 
-There are two fundamental structures of any Piège code: an input-output instructor, and a math operator.
+There are two fundamental sections of any Piège code: input-output instruction, and math operation.
 
-The input-output instructor tells the interpreter from which source to import data and to which destination to export. Usually, **_an input source is not necessary_** if the input values are hardcoded into the program. _**An output source**_, however, _**is required**_ and can go to the interpreter itself or an external file. This instructor must be called first using the syntax `io{ ... };`.
+The input-output instruction includes any functions that tell the interpreter from which source to import data and to which destination to export. Usually, **_an input source is not necessary_** if the input values are hardcoded into the program. _**An output source**_, however, _**is required**_ and can go to the interpreter itself or an external file. The math operation includes all mathematical operations.
 
-The math operator handles all mathematical operations. It is called using the syntax `op{ ... };` and can be called multiple times.
+From version 2.0 of Piège, you no longer need to "call" these two "sections". These sections are purely theoretical, and you can use the functions categorised into one section inside the other section.
+
+All functions are written in all caps and are separated from the actual data by a space. Every function call is separated by a line break, meaning one line does either one function or none at all, not multiple.
+
 
 # Syntax
 
 ## a. Grammatical syntaxes
 
-### `{}`
-
-Curly braces are reserved for the input-output instructor and math operator.
-
-### `[]`
-
-Square brackets are reserved for every other function that is not the IO instructor and the math operator. You cannot nest functions using these brackets inside each other.
-
 ### `;`
 
-Semicolons denote the end of a function or a series of related data. Without it, the interpreter may continue to read values of other functions or data series while not closing the previous one.
-
-### `()`
-
-Parentheses groups mathematical entities inside a math operation. Depending on the functions using square brackets, you may or may not be able to nest functions with parentheses.
+Semicolons denote the end a series of related data. Without it, the interpreter may continue to read values of other data series while not closing the previous one.
 
 ### `,`
 
 Commas denote a separation between mathematical entities in a multi-value math operation.
 
-## b. Input-output instructor syntaxes
+### `()`
 
-### `io{};`
+Parentheses groups mathematical entities inside a math operation.
 
-Call for the input-output instructor.
 
-### `input[directory];`
+## b. Input-output instruction syntaxes
+
+### `INPUT directory`
 
 Call for input at `directory`. Not required if input values are hardcoded.
-* `directory` is required, in double quotes, can be relative
+* `directory` is required, file name in double quotes, relative and absolute
 
 ```python
-input["constant.txt"];
+INPUT "constant.txt";
 ```
 
 > Input files have to follow a specific syntax for each line: `variable` = `value`
@@ -63,25 +55,21 @@ pi = 3.1415926
 e = 2.7182818
 ```
 
-### `output[type; (directory)];`
+### `OUTPUT type (= directory)`
 
 Call for output of type `type`. Depending on this type, directory may or may not be called.
 * `type` is required, can be:
     * `interpreter` to output value to interpreter
-    * `directory` to output to specified file
-* `directory` is optional, in double quotes, can be relative
+    * `= directory` to output to specified file
+* `= directory` is optional, file name in double quotes, relative and absolute
 
 ```python
-output[interpreter];
-output[directory; "output.txt"];
+OUTPUT interpreter
+OUTPUT directory = "output.txt"
 ```
 ## c. Math operator syntaxes
 
-### `op{};`
-
-Call for the math operator.
-
-### `do[operation; output];`
+### `DO operation; output`
 
 Calculate the operation inside the brackets. This is used for basic calculation and assignment, and the output is a single value assigned to a new or preexisting variable.
 * `operation` is required. The following syntaxes can be used inside:
@@ -172,50 +160,24 @@ Calculate the operation inside the brackets. This is used for basic calculation 
 
 > Input values for math operators don’t need to be strictly numerical values. They can be variables or math operators.
 ```python
-do[mod(pro(sum(9, 10), fact(2)), 4); a];
+DO mod(pro(sum(9, 10), fact(2)), 4); a
 # ((9 + 10) * 2!) % 4 -> a
 ```
 
 > If no math operator is used and only a single value or variable name takes place, the function is treated as an assign function.
 ```python
-do[4; a]; # 4 -> a
-do[m; n]; # m -> n
+DO 4; a # 4 -> a
+DO m; n # m -> n
 ```
 
-### `solve[type; val1, val2, ...; var1, var, ...];`
-
-Solve for unknowns inside the brackets. The output can be multiple values assigned to multiple variables.
-* `type` is required. The following syntaxes can be used inside:
-    * One unknown:
-        * `constant`	: x = constant
-        * `linear` 	: ax + b = 0
-        * `quadratic`	: ax2 + bx + c = 0
-        * `cubic` 	: ax3 + bx2 + cx + d = 0
-        * `ratioNum` 	: a/b = x/d
-        * `ratioDenom`	: a/b = c/x
-    * Two unknowns:
-        * `linearSys2` 	: ax + by = c, dx + ey = f
-    * Three unknowns:
-        * `linearSys3` 	: ax + by + cz = d, ex + fy + gz = h, ix + jy + kz = l
-* `val1, val2, ...` are required. Can be values or variables.
-* `var1, var2, ...` are required. Enter one or more variable names to assign output values to.
-
-> In the case that an operation returns less output values than input variables, this function will only use one input variable per solution it can find, and ignore the rest.
-
-```python
-solve[quadratic; 1, 2, 1; x1, x2];
-# x^2 + 2x + 1 = 0 -> 1 solution (-1)
-# only x1 will be assigned the value -1, x2 will be skipped
-```
-
-### `return[variable];`
+### `RETURN variable`
 
 Return a numerical value or the value of an assigned variable to the selected output destination.
 
 Return format on output: `variable` = `value`
 * `variable` is required. Enter an assigned variable name to return to output.
 
-### `print[obj1; obj2; ...];`
+### `PRINT obj1, obj2, ...`
 
 Print a string or the value of an assigned variable to the selected output.
 
@@ -223,7 +185,7 @@ Print a string or the value of an assigned variable to the selected output.
     * variable : reference without quotes
     * strings : put in double quotes
 
-### `visual[type; option1, option2, ...; obj1, obj2, ...];`
+### `VISUAL type = obj1, obj2, ...; option1, option2, ...`
 
 Display quantities and values in various types of visualisation.
 
@@ -232,6 +194,10 @@ Display quantities and values in various types of visualisation.
     * `matrix` : display matrices using brackets / parentheses
     * `graph` : display various quantities in a graph
     * `table` : display various quantities in a table
+* `obj1, obj2, ...` are required. The following types can be used inside:
+    * string : put in double quotes
+    * variable : use without quotes
+    * values : integer, float
 * `option1, option2, ...` are required. Number of options and parameters depend on `type`. Order is important.
     * `quantity` / `magnitude`
         * Option 1: Character to display. Type: string
@@ -243,25 +209,16 @@ Display quantities and values in various types of visualisation.
     * `table`
         * Option 1: Main orientation. Parameters: `row`, `column`
         * Option 2: Row / column number. Type: integer
-* `obj1, obj2, ...` are required. The following types can be used inside:
-    * string : put in double quotes
-    * variable : use without quotes
-    * values : integer, float
 > Number of objects must be appropriate. For example, a 3-by-2 matrix should have 6 entries. If only 5 were found, a 2-by-2 matrix will be displayed, and the last entry is discarded.
 
 Examples using this function are available in the sample code section. Formatting is based on the Piègeur IDE; other interpreters might use different formatting.
 
-### `deleteVar[variable];`
+### `DELETE variable`
 
 Delete variable along with its value.
 * `variable` is required. Enter an assigned variable name to remove from memory.
 
-### `getIndex[variable];`
-
-Get the starting character index of the next function and store it as variable.
-* `variable` is required. Enter any variable name to assign output to.
-
-### `setCursor[type; index; condition];`
+### `SETCUR type = index; condition`
 
 Set interpreter's cursor to a specific character index or line at `index` in the code if `condition` is True.
 * `type` is required, can be:
@@ -270,26 +227,20 @@ Set interpreter's cursor to a specific character index or line at `index` in the
 * `index` is required, is an integer
 * `condition` is required. `setCursor[]` executes when `condition` is True, can be:
     * Comparison operators:
-        * `less(val1, val2, ...)    	: val1 < val2 < ... → True
-        * `more(val1, val2, ...)`    	: val1 > val2 > ... → True
-        * `equal(val1, val2, ...)`   	: val1 = val2 = ... → True
-        * `notless(val1, val2, ...)` 	: val1 ≥ val2 ≥ ... → True
-        * `notmore(val1, val2, ...)` 	: val1 ≤ val2 ≤ ... → True
+        * `less(val1, val2, ...)    `   : val1 < val2 < ... → True
+        * `more(val1, val2, ...)    `   : val1 > val2 > ... → True
+        * `equal(val1, val2, ...)   `   : val1 = val2 = ... → True
+        * `notless(val1, val2, ...) ` 	: val1 ≥ val2 ≥ ... → True
+        * `notmore(val1, val2, ...) ` 	: val1 ≤ val2 ≤ ... → True
         * `notequal(val1, val2, ...)` 	: val1 ≠ val2 ≠ ... → True
 
 ```python
-setCursor[charIndex; 100; less(i, 5)] # set cursor at character index 100 if i < 5
-setCursor[line; 8; notequal(i, j, 3)] # set cursor at line 8 if i != j and j != 3
+SETCUR char = 100; less(i, 5)      # set cursor at character index 100 if i < 5
+SETCUR line = 8; notequal(i, j, 3) # set cursor at line 8 if i != j and j != 3
 ```
+> `type = char` is only for very niche cases and can break if done incorrectly. Use `type = line` instead.
 
-> When using `charIndex`, to avoid index shifting, use `getIndex[]`.
-```python
-getIndex[index1];
-do[sum(i, 1); i];
-setCursor[charIndex; index1; less(i, 5)]
-```
-
-### `moveCursor[type; amount; condition];`
+### `MOVECUR type = amount; condition`
 
 Move interpreter's cursor back or forth a number of character indices or lines in the code in relation to the start of the `moveCursor[]` function if `condition` is True.
 * `type` is required, can be:
@@ -298,12 +249,12 @@ Move interpreter's cursor back or forth a number of character indices or lines i
 * `amount` is required, is an integer. Positive value to move forwards, negative value to move backwards
 * `condition` is required. `moveCursor[]` executes when `condition` is True. Can be one of 6 comparison operators
 
-### `ignoreIndex[index1, index2];`
+### `IGNORE index1, index2`
 
 Ignore part of the code from `index1` to `index2`.
 * `index1` is required, is an integer, must be in range 0 to end of code
 * `index2` is required, is an integer, must be in range index1 to end of code
 
-### `endCode[];`
+### `END`
 
 Abruptly stop the program at the current character index.
