@@ -8,6 +8,12 @@ To run Piège code, you can use the official Python interpreter, **Piègeur**, f
 
 ## Changelog
 
+### v2.0 (22 February, 2026)
+- Removed instructor calls `io{}` and `op{}`
+- Changed function syntaxes (eg. `do[]` to `DO `), basically capitalised all function names
+- Removed `getIndex[]`
+- Changed argument syntaxing for certain functions (eg. `output[directory; "a.txt"];` to `OUTPUT directory = "a.txt"`)
+
 ### v1.5 (18 January, 2026)
 - Added function `visual[]` for data visualisation
 
