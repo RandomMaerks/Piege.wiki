@@ -251,11 +251,10 @@ Move interpreter's cursor back or forth a number of character indices or lines i
 * `amount` is required, is an integer. Positive value to move forwards, negative value to move backwards
 * `condition` is required. `moveCursor[]` executes when `condition` is True. Can be one of 6 comparison operators
 
-### `IGNORE index1, index2`
+### `IGNORE line`
 
-Ignore part of the code from `index1` to `index2`.
-* `index1` is required, is an integer, must be in range 0 to end of code
-* `index2` is required, is an integer, must be in range index1 to end of code
+Ignore line `line` of the code.
+* `line` is required, is an integer, must be in range 0 to total of lines
 
 ### `END`
 
