@@ -39,13 +39,15 @@ Parentheses groups mathematical entities inside a math operation.
 
 ## b. Input-output instruction syntaxes
 
-### `INPUT directory`
+### `INPUT type = directory`
 
-Call for input at `directory`. Not required if input values are hardcoded.
-* `directory` is required, file name in double quotes, relative and absolute
+Call for input of type `type` at `directory`. Not required if input values are hardcoded.
+* `type` is required, can be:
+    * `directory` to output to specified file
+* `= directory` is optional, file name in double quotes, relative and absolute
 
 ```python
-INPUT "constant.txt";
+INPUT directory = "constant.txt"
 ```
 
 > Input files have to follow a specific syntax for each line: `variable` = `value`
@@ -60,7 +62,7 @@ e = 2.7182818
 Call for output of type `type`. Depending on this type, directory may or may not be called.
 * `type` is required, can be:
     * `interpreter` to output value to interpreter
-    * `= directory` to output to specified file
+    * `directory` to output to specified file
 * `= directory` is optional, file name in double quotes, relative and absolute
 
 ```python
