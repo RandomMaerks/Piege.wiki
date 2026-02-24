@@ -492,7 +492,7 @@ MOVECUR line = -5; notmore(y, radius)
 DO sum(x, step); x
 MOVECUR line = -10; notmore(x, radius)
 
-RETURN rat(rat(points, pow(radius, 2)), 10000); piApprox
+DO rat(rat(points, pow(radius, 2)), 10000); piApprox
 RETURN piApprox
 ```
 
