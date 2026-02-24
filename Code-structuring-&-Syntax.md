@@ -227,7 +227,7 @@ Set interpreter's cursor to a specific character index or line at `index` in the
     * `char` for individual characters
     * `line` for line of code
 * `index` is required, is an integer
-* `condition` is required. `setCursor[]` executes when `condition` is True, can be:
+* `condition` is required. `SETCUR` executes when `condition` is True, can be:
     * Comparison operators:
         * `less(val1, val2, ...)    `   : val1 < val2 < ... → True
         * `more(val1, val2, ...)    `   : val1 > val2 > ... → True
@@ -249,7 +249,7 @@ Move interpreter's cursor back or forth a number of character indices or lines i
     * `char` for individual characters
     * `line` for line of code
 * `amount` is required, is an integer. Positive value to move forwards, negative value to move backwards
-* `condition` is required. `moveCursor[]` executes when `condition` is True. Can be one of 6 comparison operators
+* `condition` is required. `MOVECUR` executes when `condition` is True. Can be one of 6 comparison operators
 
 ### `IGNORE line`
 
