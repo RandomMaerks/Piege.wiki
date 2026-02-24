@@ -1,5 +1,23 @@
 # Demonstrating functions and arguments
 
+### Hello, World!
+
+Make a simple `Hello, World!` program.
+
+> Input code:
+```python
+OUTPUT interpreter
+
+PRINT "Hello, World!"
+```
+
+> Output:
+```
+Hello, World!
+```
+
+A simple program to print out the good old "Hello, World!" message which also illustrates how the `OUTPUT` and `PRINT` functions work!
+
 ### Order of operations
 
 Calculate `9 + 3^2 * 4 – (6 % 3)`.
@@ -14,7 +32,7 @@ RETURN var1
 
 > Output:
 ```
-var1 = 45.0
+var1 = 45
 ```
 
 In math, the convention is: (1) parentheses, (2) exponentiation, (3) multiplication and divsion, (4) addition and subtraction. When following the conventional order of operations:
@@ -76,7 +94,7 @@ RETURN area
 
 > Output:
 ```
-circumference = 31.4159
+circumference = 31.41590
 area = 78.53975
 ```
 
@@ -106,10 +124,10 @@ RETURN b
 
 > Output:
 ```
-a = 5.0
-b = 6.0
-a = 6.0
-b = 5.0
+a = 5
+b = 6
+a = 6
+b = 5
 ```
 
 In addition to assigning values to a variable, you can assign the value of one variable to another just by calling the variable name.
@@ -136,9 +154,9 @@ RETURN i
 
 > Output:
 ```
-i = 1.0
-i = 3.0
-i = 5.0
+i = 1
+i = 3
+i = 5
 ```
 
 In addition to assigning one variable to another, you can assign a variable to the value of itself. Well, that wouldn’t be of much use unless you use that variable in a math operator like in Example 5, where the variable `i` is assigned the value of the sum of the value of itself and `2`. Or, in programming syntax, `i = i + 2` or `i += 2`.
@@ -170,12 +188,12 @@ SETCUR char = 29; notmore(i, 5)
 
 > Output:
 ```
-a = 1.0
-a = 2.0
-a = 4.0
-a = 8.0
-a = 16.0
-a = 32.0
+a = 1
+a = 2
+a = 4
+a = 8
+a = 16
+a = 32
 ```
 
 In a way, the function works similarly to the do–while statement in many programming languages, except it doesn’t loop back to the start of the code block but instead loops to (a) a specific character index, or (b) a specific line in the whole code.
@@ -201,12 +219,12 @@ SETCUR line = 5; notmore(i, 5)
 
 > Output:
 ```
-a = 1.0
-a = 2.0
-a = 4.0
-a = 8.0
-a = 16.0
-a = 32.0
+a = 1
+a = 2
+a = 4
+a = 8
+a = 16
+a = 32
 ```
 
 Instead of using `type = char`, this now uses the much more intuitive `type = line`, which sets the cursor to the start of the exact line in the whole code.
@@ -228,12 +246,12 @@ MOVECUR line = -4; notmore(i, 5)
 
 > Output:
 ```
-a = 1.0
-a = 2.0
-a = 4.0
-a = 8.0
-a = 16.0
-a = 32.0
+a = 1
+a = 2
+a = 4
+a = 8
+a = 16
+a = 32
 ```
 
 The `SETCUR line = index` method can break if you add more code before the referenced line of code. Instead, you can use the more errorproof `MOVECUR line = amount` method.
@@ -270,30 +288,30 @@ MOVECUR line = -6; notmore(index, numberToReturn)
 
 > Output:
 ```
-result = 1.0
-result = 2.0
-result = 3.0
-result = 5.0
-result = 8.0
-result = 13.0
-result = 21.0
-result = 34.0
-result = 55.0
-result = 89.0
-result = 144.0
-result = 233.0
-result = 377.0
-result = 610.0
-result = 987.0
-result = 1597.0
-result = 2584.0
-result = 4181.0
-result = 6765.0
-result = 10946.0
+result = 1
+result = 2
+result = 3
+result = 5
+result = 8
+result = 13
+result = 21
+result = 34
+result = 55
+result = 89
+result = 144
+result = 233
+result = 377
+result = 610
+result = 987
+result = 1597
+result = 2584
+result = 4181
+result = 6765
+result = 10946
 ```
 
-> Runtime: `0.04797s`  
-Ratio: `0.04797 : 1` or `1 : 20.84636`
+> Runtime: `0.00377s`  
+Ratio: `0.00377 : 1` or `1 : 265.25199`
 
 ### Prime numbers
 
@@ -323,35 +341,35 @@ MOVECUR line = -9; notmore(n, maxToCheck)
 
 > Output:
 ```
-n = 2.0
-n = 3.0
-n = 5.0
-n = 7.0
-n = 11.0
-n = 13.0
-n = 17.0
-n = 19.0
-n = 23.0
-n = 29.0
-n = 31.0
-n = 37.0
-n = 41.0
-n = 43.0
-n = 47.0
-n = 53.0
-n = 59.0
-n = 61.0
-n = 67.0
-n = 71.0
-n = 73.0
-n = 79.0
-n = 83.0
-n = 89.0
-n = 97.0
+n = 2
+n = 3
+n = 5
+n = 7
+n = 11
+n = 13
+n = 17
+n = 19
+n = 23
+n = 29
+n = 31
+n = 37
+n = 41
+n = 43
+n = 47
+n = 53
+n = 59
+n = 61
+n = 67
+n = 71
+n = 73
+n = 79
+n = 83
+n = 89
+n = 97
 ```
 
-> Runtime: `0.61198s`  
-Ratio: `0.61198 : 1` or `1 : 1.63404`
+> Runtime: `0.48984s`  
+Ratio: `0.48984 : 1` or `1 : 2.04148`
 
 This one might be hard to follow, so let me explain.
 
@@ -391,19 +409,19 @@ MOVECUR line = -7; notmore(x0, 4)
 
 > Output:
 ```
-derivative = -8.0
-derivative = -6.0
-derivative = -4.0
-derivative = -2.0
-derivative = 0.0
-derivative = 2.0
-derivative = 4.0
-derivative = 6.0
-derivative = 8.0
+derivative = -8
+derivative = -6
+derivative = -4
+derivative = -2
+derivative = 0
+derivative = 2
+derivative = 4
+derivative = 6
+derivative = 8
 ```
 
-> Runtime: `0.03767s`  
-Ratio: `0.03767 : 1` or `1 : 26.54632`
+> Runtime: `0.00227s`  
+Ratio: `0.00227 : 1` or `1 : 440.52863`
 
 ### Definite integral
 
@@ -425,19 +443,19 @@ DO sum(pro(y, step), defIntg); defIntg
 DO sum(x, step); x
 MOVECUR line = -4; notmore(x, b)
     
-DO round(defIntg, 3); result
+DO defIntg; result
 RETURN result
 ```
 
 > Output:
 ```
-result = 2.667
+result = 2.666866670000
 ```
 
-> Runtime: `26.55176s`  
-Ratio: `26.55176 : 1` or `1 : 0.03766`
+> Runtime: `3.21193s`  
+Ratio: `3.21193 : 1` or `1 : 0.31134`
 
-You might think 27 seconds is a lot, but older versions of Piègeur were less efficient, making the runtime 41 seconds.
+For your information, the runtime of this program has massively improved through different versions of Piègeur (from 41s (v0.1.5) to 27s (v0.2.0), to now 3s (v0.3.0)). Not that it's anything important, just a fun thing to know.
 
 ### Approximate analytic functions
 
@@ -461,11 +479,11 @@ RETURN result
 
 > Output:
 ```
-result = 1.2840254166877356
+result = 1.284025416687735384313728023
 ```
 
-> Runtime: `0.01534s`  
-Ratio: `0.01534 : 1` or `1 : 65.18905`
+> Runtime: `0.00213s`  
+Ratio: `0.00213 : 1` or `1 : 469.48357`
 
 ### Pi approximation
 
@@ -498,13 +516,13 @@ RETURN piApprox
 
 > Output:
 ```
-piApprox = 3.1403
+piApprox = 3.1417
 ```
 
-> Runtime: `52.04851s`  
-Ratio: `52.04851s : 1` or `1 : 0.01921`
+> Runtime: `16.8628s`  
+Ratio: `16.8628 : 1` or `1 : 0.0593`
 
-Yeah. 52 seconds. For 2 correct decimal places.
+Similarly to the definite integral example, this program used to run very slowly (100+s (v0.1.5) to 52s (v0.2.0).
 
 # Visualising with `visual[]`
 
@@ -518,13 +536,13 @@ OUTPUT interpreter
 
 DO 12; a
 VISUAL quantity = |; 15
-VISUAL quantity = ╭╮; a
+VISUAL quantity = <>; a
 ```
 
 > Output:
 ```
 15 |||||||||||||||
-12 ╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮╭╮
+12 <><><><><><><><><><><><>
 ```
 
 In Piègeur, the value will go first, and the string of characters that represents the magnitude or quantity of that value will go after.
