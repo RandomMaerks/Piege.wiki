@@ -8,6 +8,9 @@ To run Piège code, you can use the official Python interpreter, **Piègeur**, f
 
 ## Changelog
 
+### v2.1 (25 February, 2026)
+- Added more options to type `graph` and `quantity`/`magnitude` of function `VISUAL`
+
 ### v2.0 (22 February, 2026)
 - Removed instructor calls `io{}` and `op{}`
 - Changed function syntaxes (eg. `do[]` to `DO `), basically capitalised all function names and removed square brackets
