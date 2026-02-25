@@ -203,17 +203,22 @@ Display quantities and values in various types of visualisation.
 * `option1, option2, ...` are required. Number of options and parameters depend on `type`. Order is important.
     * `quantity` / `magnitude`
         * Option 1: Character to display. Type: string
+        * Option 2: Position of value (not required). Parameters: `after`*, `before`
     * `matrix`
         * Option 1: Notation type. Parameters: `brackets`, `parentheses`
-        * Option 2: Row number. Type: integer
+        * Option 2: Row number. Type: integer (0 - inf)
     * `graph`
-        * Option 1: Graph type. Parameters: `bar` (scaled), `quantity` (literal)
+        * Option 1: Graph type. Parameters: `bar`, `dot`
+        * Option 2: Scale type. Parameters: `scaled`, `literal`
+        * Option 3: Padding (not required). Parameters: `enabled`*, `disabled`, `noBetween`, `noOuter`
+        * Option 4: Scale factor % (not required). Type: float (0 - 100), * = 40
     * `table`
         * Option 1: Main orientation. Parameters: `row`, `column`
         * Option 2: Row / column number. Type: integer
+
 > Number of objects must be appropriate. For example, a 3-by-2 matrix should have 6 entries. If only 5 were found, a 2-by-2 matrix will be displayed, and the last entry is discarded.
 
-Examples using this function are available in the sample code section. Formatting is based on the Piègeur IDE; other interpreters might use different formatting.
+> (*) This asterisk indicates that options that don't need to be explicitly called have a specific parameter set as its default.
 
 ### `DELETE variable`
 
