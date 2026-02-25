@@ -210,7 +210,7 @@ Display quantities and values in various types of visualisation.
     * `graph`
         * Option 1: Graph type. Parameters: `bar`, `dot`
         * Option 2: Scale type. Parameters: `scaled`, `literal`
-        * Option 3: Padding (not required). Parameters: `enabled`*, `disabled`, `noBetween`, `noOuter`
+        * Option 3: Padding (not required). Parameters: `all`*, `noBetween`, `noOuter`, `none`
         * Option 4: Scale factor % (not required). Type: float (0 - 100), * = 40
     * `table`
         * Option 1: Main orientation. Parameters: `row`, `column`
