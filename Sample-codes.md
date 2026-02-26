@@ -702,7 +702,7 @@ list[5] = -9
 
 There is no concept of a list in Piège, at least not in any publicly available version.
 
-What I'm doing here is simulating a list by making a chain of `DO` functions, each containing the `sum(` operator that adds itself to the result of the `pro(` operator. The product operator calculates the product of two things: the "index detector", which contains the current index to check and the saved index, and the value that corresponds to the saved index. To understand this better, I'll disect one of the lines of code:
+What I'm doing here is simulating a list by making a chain of `DO` functions, each containing the `sum(` operator that adds the `list` variable to the result of the `pro(` operator. The product operator calculates the product of two things: the "index detector", which contains the current index to check and the saved index, and the value that corresponds to the saved index. To understand this better, I'll disect one of the lines of code:
 
 ```python
 DO sum(pro(dif(sign(dif(index, 0)), 1), 6), list); list
