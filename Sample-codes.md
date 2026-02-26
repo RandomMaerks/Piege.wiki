@@ -536,16 +536,16 @@ OUTPUT interpreter
 
 DO 12; a
 VISUAL quantity = |; 15
-VISUAL quantity = <>; a
+VISUAL magnitude = <>, before; a
 ```
 
 > Output:
 ```
-15 |||||||||||||||
+||||||||||||||| 15
 12 <><><><><><><><><><><><>
 ```
 
-In Piègeur, the value will go first, and the string of characters that represents the magnitude or quantity of that value will go after.
+In Piègeur, the value will either go before or after the string of characters that represents the magnitude or quantity of that value, depending on your second option of `before` or `after`.
 
 Notice how in the second `VISUAL`, there can be two characters.
 
@@ -595,8 +595,8 @@ The matrix is scaled based on the length of the value with the longest string re
 ```python
 OUTPUT interpreter
 
-VISUAL graph = bar; "2023", 70, "2024", 48, "2025", 102
-VISUAL graph = quantity; "2023", 70, "2024", 48, "2025", 102
+VISUAL graph = bar, scaled; "2023", 70, "2024", 48, "2025", 102
+VISUAL graph = bar, literal, noBetween; "2023", 70, "2024", 48, "2025", 102
 ```
 
 > Output:
@@ -610,16 +610,14 @@ VISUAL graph = quantity; "2023", 70, "2024", 48, "2025", 102
     ▕
     ▕
 2023▕▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌ 70
-    ▕
 2024▕▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌ 48
-    ▕
 2025▕▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌▌ 102
     ▕
 ```
 
-In graph type `bar`, all values are scaled based on the biggest value. In Piègeur, the largest value will always have 40 block characters, and the other values are scaled in relation to it.
+In graph type `bar` of scale type `scaled`, all values are scaled based on the biggest value. In Piègeur, the largest value by default has 40 block characters, and the other values are scaled in relation to it. You can change this in option 4.
 
-In graph type `quantity`, all values show the full quantity representation, even if it's a million.
+In graph type `quantity` of scale type `scaled`, all values show the full quantity representation, even if it's a million. You can also set the padding in option 3 to change the gap in between bars.
 
 ### Table
 
@@ -656,3 +654,85 @@ VISUAL table = column, 3; "x", 1, 2, 3, 4, "x^2", 1, 4, 9, 16, "x^3", 1, 8, 27, 
 Object parameters should always go in the same order: `name / label` -> `variable / value`, then the next `name / label` -> `variable / value`, and so on. This way, if you change the orientation from `row` to `column`, the table will adjust accordingly.
 
 Additionally, if the number of rows / columns chosen is different from the intended number of names / labels, the table might create an extra row / column to fit the extra values, and the formatting might break.
+
+# Disobeying limitations
+
+This section is dedicated to scripts that do things outside of what Piège should really be used for. Things that are not (yet) directly supported by Piège, but can be achieved by ridiculously convoluted methods.
+
+I know this is really solvable by just implementing more features, but I don't want to stray away from the main focus (calculator disguised as a programming language). Also, figuring these things out is infinitely more fun, and it makes learning about Piège more easily.
+
+### List creation and reader
+
+> Input code:
+```python
+OUTPUT interpreter
+
+# Initial start and end indices
+DO 0; startIndex
+DO 5; endIndex
+
+# Initialise index
+DO startIndex; index
+
+# Read list
+DO 0; list
+DO sum(pro(dif(sign(dif(index, 0)), 1),  6), list); list
+DO sum(pro(dif(sign(dif(index, 1)), 1), -1), list); list
+DO sum(pro(dif(sign(dif(index, 2)), 1),  3), list); list
+DO sum(pro(dif(sign(dif(index, 4)), 1),  1), list); list
+DO sum(pro(dif(sign(dif(index, 5)), 1), -9), list); list
+
+# Print list
+PRINT "list[", index, "] = ", list
+
+# Add index & continue looping to list reader if index <= endIndex
+DO sum(index, 1); index
+SETCUR line = 11; notmore(index, endIndex)
+```
+
+> Output:
+```
+list[0] = 6
+list[1] = -1
+list[2] = 3
+list[3] = 0
+list[4] = 1
+list[5] = -9
+```
+
+There is no concept of a list in Piège, at least not in any publicly available version.
+
+What I'm doing here is simulating a list by making a chain of `DO` functions, each containing the `sum(` operator that adds itself to the result of the `pro(` operator. The product operator calculates the product of two things: the "index detector", which contains the current index to check and the saved index, and the value that corresponds to the saved index. To understand this better, I'll disect one of the lines of code:
+
+```python
+DO sum(pro(dif(sign(dif(index, 0)), 1), 6), list); list
+
+DO sum(pro(dif(sign(dif(index, 0)), 1), 6), list); list
+   sum( |   |    |   |    |    |    |   |    |  )
+       pro( |    |   |    |    |    |   |), list
+           dif(  |   |    |    |    |), 6
+               sign( |    |    | ), 1
+                    dif(  |    |)
+                        index, 0
+```
+
+The index detector is `dif(sign(dif(index, 0)), 1)`, which returns 0 if `index` = `0`, and 1 if not. **How?** Let's go through this one by one.
+- The `sign(` operator is an operator that takes one value and returns 1 if that value is positive, -1 if it's negative, and 0 if it's zero. This is the only operator that returns set values, and when you combine with the `abs(` operator, it only returns exactly 2 values: `1` and `0`.
+- The `dif(` inside the `sign(` operator now acts as a comparator between the current index `index` and the set index `0`, turning the whole `sign(` into a binary operator.
+- However, the `sign(` operator actually returns 0 if `index` = 0 and 1 if it isn't. I needed them to switch (you'll see why later) so that it returns 1 if the condition is True and 0 elsewhere. I simply took the difference between the `sign(` and 1.
+
+All of this equate to: If `index` = set index, the detector returns 1. If not, the detector returns 0.
+
+This is the binary operation stripped to its minimum if you need to use it:
+```python
+DO 1; value1
+DO 2; value2
+DO dif(sign(dif(value1, value2)), 1); returnValue
+RETURN returnValue
+```
+
+Now, what I can do is take the result of that index detector and multiply it by the value I want to store, which in the line of code above I've put `6`. Ultimately, when the condition is True, I can actually retrieve the value `6`.
+
+So what's with the multiple lines of this one piece of code? Since one of these has a set index and a value to save, you can actually have multiple indices, with each one saving a specific value. And since only one index `index` can make the condition of one corresponding code be True, when you do all the `sum(` operators, what you ultimately get is the precise value at the exact index that you requested. I set the `index` to 1, it looks through all of the codes, and returns what the value is set for the index `1`.
+
+Alright, that was crazy. But the rest of the code is actually very normal. The first three `DO` functions just put preset values in variables to reference in the following code, the `PRINT` function prints... and the last few increases the index and moves to the code chain if its own condition is True (`index` between `startIndex` and `endIndex`).
