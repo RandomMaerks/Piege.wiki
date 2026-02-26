@@ -707,7 +707,7 @@ What I'm doing here is simulating a list by making a chain of `DO` functions, ea
 ```python
 DO sum(pro(dif(sign(dif(index, 0)), 1), 6), list); list
 
-DO                                               ; list
+DO  |   |   |    |   |    |    |    |   |    |   ; list
    sum( |   |    |   |    |    |    |   |    |  )
        pro( |    |   |    |    |    |   |), list
            dif(  |   |    |    |    |), 6
