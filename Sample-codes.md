@@ -700,9 +700,13 @@ list[4] = 1
 list[5] = -9
 ```
 
-There is no concept of a list in Piège, at least not in any publicly available version.
+Alright, what do I mean by a "list"? A list is an ordered and changeable set of numbers, with each element of the set having assigned an index, usually starting from 0 for the leftmost element.
 
-What I'm doing here is simulating a list by making a chain of `DO` functions, each containing the `sum(` operator that adds the `list` variable to the result of the `pro(` operator. The product operator calculates the product of two things: the "index detector", which contains the current index to check and the saved index, and the value that corresponds to the saved index. To understand this better, I'll disect one of the lines of code:
+There is no concept of a list in Piège, at least not in any versions of it.
+
+What I'm doing here is simulating a list by making a chain of `DO` functions, with each one acting as a "signal" that takes in an outside index and returns a value when that index matches its own assigned index. When the chain finishes, the final output of `list` should only be the value corresponding to that outside index.
+
+To understand this better, I'll disect one of the lines of code:
 
 ```python
 DO sum(pro(dif(sign(dif(index, 0)), 1), 6), list); list
@@ -716,10 +720,12 @@ DO  |   |   |    |   |    |    |    |   |    |   ; list
                         index, 0
 ```
 
-The index detector is `dif(sign(dif(index, 0)), 1)`, which returns 0 if `index` = `0`, and 1 if not. **How?** Let's go through this one by one.
-- The `sign(` operator is an operator that takes one value and returns 1 if that value is positive, -1 if it's negative, and 0 if it's zero. This is the only operator that returns set values, and when you combine with the `abs(` operator, it only returns exactly 2 values: `1` and `0`.
-- The `dif(` inside the `sign(` operator now acts as a comparator between the current index `index` and the set index `0`, turning the whole `sign(` into a binary operator.
-- However, the `sign(` operator actually returns 0 if `index` = 0 and 1 if it isn't. I needed them to switch (you'll see why later) so that it returns 1 if the condition is True and 0 elsewhere. I simply took the difference between the `sign(` and 1.
+Let's look at the `pro(df(sign(dif(index, 0)), 1), 6)` first. This one contains two key components: the index detector (left part of the `pro(` operator), and the set value (right part).
+
+The index detector is `dif(sign(dif(index, 0)), 1)`, which returns 0 if `index == 0` is True, and 1 if not. **How?**
+- The `sign(` operator is an operator that takes in one value and returns 1 if that value is positive, -1 if it's negative, and 0 if it's zero. This is the only operator that returns only set values. When you combine with the `abs(` operator, it only returns exactly 2 set values: `1` and `0`.
+- The `dif(` operator inside `sign(` acts as a comparator between the outside index `index` and the set index `0`. When `index == 0` is True, `dif(` returns 0. Otherwise, it just returns the difference, which is always positive. However, since this operator is inside of `sign(`, we can convert all non-zero difference values into `1`. This turns the whole `sign(dif(` chunk into a binary operator.
+- However, the `sign(` operator actually returns 0 if True and 1 if False. I needed them to switch (you'll see why later), so I simply took the difference between the `sign(` and 1.
 
 All of this equate to: If `index` = set index, the detector returns 1. If not, the detector returns 0.
 
@@ -731,8 +737,8 @@ DO dif(sign(dif(value1, value2)), 1); returnValue
 RETURN returnValue
 ```
 
-Now, what I can do is take the result of that index detector and multiply it by the value I want to store, which in the line of code above I've put `6`. Ultimately, when the condition is True, I can actually retrieve the value `6`.
+What I can do next is take the result of that index detector and multiply it by the value I want to store, which in the line of code above I've put `6`. When the index detector returns `1`, I can retrieve the value `6`, and when it returns `0`, I get `0`.
 
-So what's with the multiple lines of this one piece of code? Since one of these has a set index and a value to save, you can actually have multiple indices, with each one saving a specific value. And since only one index `index` can make the condition of one corresponding code be True, when you do all the `sum(` operators, what you ultimately get is the precise value at the exact index that you requested. I set the `index` to 1, it looks through all of the codes, and returns what the value is set for the index `1`.
+So, that one piece of code is done; why so many lines of the same code? Since each has a set index and a corresponding value, you can actually have multiple indices, with each one saving its own value. And since only one `index` can make the condition of one index detector be True, when the interpreter go through all the `sum(` operators, what you ultimately get is the precise value at the exact index that you requested. When I set the `index` to 1, it looks through all of the codes, and returns what the value is set for the index `1`.
 
-Alright, that was crazy. But the rest of the code is actually very normal. The first three `DO` functions just put preset values in variables to reference in the following code, the `PRINT` function prints... and the last few increases the index and moves to the code chain if its own condition is True (`index` between `startIndex` and `endIndex`).
+Alright, that was crazy. But the rest of the code is actually very normal. The first three `DO` functions just put preset values in variables to reference in the following code, the `PRINT` function prints... and the last few increases the index and moves to the chain if its own condition is True (`index` between `startIndex` and `endIndex`).
