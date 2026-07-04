@@ -706,7 +706,7 @@ There is no concept of a list in Piège, at least not in any versions of it.
 
 What I'm doing here is simulating a list by making a chain of `DO` functions, with each one acting as a "signal" that takes in an outside index and returns a value when that index matches its own assigned index. When the chain finishes, the final output of `list` should only be the value corresponding to that outside index.
 
-To understand this better, I'll disect one of the lines of code:
+To understand this better, I'll dissect one of the lines of code:
 
 ```python
 DO sum(pro(dif(sign(dif(index, 0)), 1), 6), list); list
