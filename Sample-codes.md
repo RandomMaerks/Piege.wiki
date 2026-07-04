@@ -720,7 +720,7 @@ DO  |   |   |    |   |    |    |    |   |    |   ; list
                         index, 0
 ```
 
-Let's look at the `pro(df(sign(dif(index, 0)), 1), 6)` first. This one contains two key components: the index detector (left part of the `pro(` operator), and the set value (right part).
+Let's look at the `pro(dif(sign(dif(index, 0)), 1), 6)` first. This one contains two key components: the index detector (left part of the `pro(` operator), and the set value (right part).
 
 The index detector is `dif(sign(dif(index, 0)), 1)`, which returns 0 if `index == 0` is True, and 1 if not. **How?**
 - The `sign(` operator is an operator that takes in one value and returns 1 if that value is positive, -1 if it's negative, and 0 if it's zero. This is the only operator that returns only set values. When you combine with the `abs(` operator, it only returns exactly 2 set values: `1` and `0`.
